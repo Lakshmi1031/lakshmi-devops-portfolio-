@@ -1,11 +1,10 @@
 ```yaml
 name: Portfolio CI-CD Pipeline
 
-on:
+'on':
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -18,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Download source code from GitHub
+      # 1. Checkout source code
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -26,14 +25,12 @@ jobs:
       - name: Check Portfolio Files
         run: |
           set -e
-
           test -s index.html
           test -s Lakshmi_Yadav_DevOps_Resume.pdf
           test -s Passport-size-photo.jpg
-
           echo "All three portfolio files are present."
 
-      # 3. Basic HTML validation
+      # 3. Validate HTML
       - name: Validate HTML
         run: |
           python - <<'PY'
@@ -58,7 +55,7 @@ jobs:
           echo "Branch/Ref: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
 
-      # 5. Inspect actual GitHub OIDC token claims
+      # 5. Inspect GitHub OIDC claims
       - name: Inspect GitHub OIDC Claims
         run: |
           python - <<'PY'
@@ -93,7 +90,7 @@ jobs:
           print("Subject:", claims.get("sub"))
           PY
 
-      # 6. Configure AWS authentication using GitHub OIDC
+      # 6. Configure AWS authentication
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
