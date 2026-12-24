@@ -1,4 +1,3 @@
-```yaml
 name: Portfolio CI-CD Pipeline
 
 'on':
