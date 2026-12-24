@@ -1,0 +1,94 @@
+
+name: Portfolio CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Test and Deploy Portfolio
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download source code from GitHub
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Verify required portfolio files
+      - name: Check Portfolio Files
+        run: |
+          set -e
+
+          test -s index.html
+          test -s Lakshmi_Yadav_DevOps_Resume.pdf
+          test -s Passport-size-photo.jpg
+
+          echo "All three portfolio files are present."
+
+      # 3. Basic HTML validation
+      - name: Validate HTML
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class PortfolioParser(HTMLParser):
+              pass
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          parser = PortfolioParser()
+          parser.feed(html)
+          parser.close()
+
+          print("HTML parsing successful.")
+          PY
+
+      # 4. Configure AWS authentication using GitHub OIDC
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # 5. Upload portfolio files to S3
+      - name: Deploy Files to S3
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+        run: |
+          set -e
+
+          aws s3 cp index.html \
+            s3://${S3_BUCKET}/index.html \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+
+          aws s3 cp Lakshmi_Yadav_DevOps_Resume.pdf \
+            s3://${S3_BUCKET}/Lakshmi_Yadav_DevOps_Resume.pdf \
+            --content-type "application/pdf" \
+            --cache-control "no-cache"
+
+          aws s3 cp Passport-size-photo.jpg \
+            s3://${S3_BUCKET}/Passport-size-photo.jpg \
+            --content-type "image/jpeg" \
+            --cache-control "no-cache"
+
+          echo "Portfolio deployment to S3 completed."
+
+      # 6. Invalidate CloudFront cache
+      - name: Invalidate CloudFront Cache
+        env:
+          DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${DISTRIBUTION_ID}" \
+            --paths "/*"
+
+          echo "CloudFront invalidation requested."
