@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Lakshmi Yadav - DevOps Engineer and AWS Cloud Engineer. Explore my cloud projects, DevOps skills, experience and resume.">
+<title>Lakshmi Yadav | DevOps Engineer</title>
+
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #101827;
+  --panel2: #0b1321;
+  --border: #263449;
+  --green: #42e89a;
+  --cyan: #54c8f5;
+  --text: #e5edf7;
+  --muted: #91a1b6;
+  --yellow: #f5cf75;
+  --red: #ff7777;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #17304b 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  padding: 28px 18px;
+}
+
+.page {
+  width: min(1050px, 100%);
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: var(--green);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.status {
+  color: var(--green);
+  font-size: 12px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 10px var(--green);
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 10px 24px;
+}
+
+/* Profile Photo */
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border: 2px solid var(--green);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #123c35, #13243b);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  overflow: hidden;
+  box-shadow: 0 0 35px #42e89a30;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 43px);
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.tag {
+  color: var(--cyan);
+  border: 1px solid #28506b;
+  background: #102438;
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* Professional Action Buttons */
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid var(--green);
+  background: #143d30;
+  color: var(--green);
+  transition: 0.2s;
+}
+
+.action-btn:hover {
+  background: #1b5941;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.resume-btn {
+  background: #102438;
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.resume-btn:hover {
+  background: #173d56;
+  color: white;
+}
+
+.github-btn {
+  background: #171e2b;
+  border-color: #73849b;
+  color: var(--text);
+}
+
+.github-btn:hover {
+  background: #263449;
+  color: white;
+}
+
+/* Terminal */
+
+.terminal {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a111d;
+  box-shadow: 0 20px 65px #0008;
+}
+
+.terminal-head {
+  background: #151f2e;
+  border-bottom: 1px solid var(--border);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dots { display: flex; gap: 7px; }
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.red { background: #ff6464; }
+.yellow { background: #f5c45c; }
+.green { background: #42d99a; }
+
+.terminal-title {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.terminal-body {
+  padding: 22px;
+  min-height: 330px;
+}
+
+.welcome {
+  color: var(--green);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.output {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.line { margin: 4px 0; }
+
+.prompt { color: var(--green); }
+.muted { color: var(--muted); }
+.cyan { color: var(--cyan); }
+.yellow-text { color: var(--yellow); }
+.green-text { color: var(--green); }
+.red-text { color: var(--red); }
+
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  border-top: 1px solid #263449;
+  padding-top: 17px;
+}
+
+.command-line label {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.command-line input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  caret-color: var(--green);
+}
+
+.command-line input::placeholder { color: #64748b; }
+
+.run-button {
+  background: #143d30;
+  color: var(--green);
+  border: 1px solid #286b50;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.run-button:hover { background: #1b5941; }
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.shortcuts button {
+  background: #111e2e;
+  color: var(--cyan);
+  border: 1px solid #2a4058;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.shortcuts button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Information Cards */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 17px;
+}
+
+.info-card h3 {
+  font-size: 13px;
+  color: var(--green);
+  margin: 0 0 10px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 25px 0 8px;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover { color: var(--green); }
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+  body { padding: 17px 11px; }
+  .terminal-body { padding: 15px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 20px; }
+  .command-line { flex-wrap: wrap; }
+  .command-line input { width: 100%; }
+  .terminal-title { font-size: 10px; }
+  .hero-actions { gap: 9px; }
+  .action-btn { padding: 11px 13px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .avatar { animation: float 3s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <div class="topbar">
+    <div class="brand">LAKSHMI.DEV</div>
+    <div class="status">SYSTEM ONLINE</div>
+  </div>
+
+  <header class="hero">
+
+    <!-- Profile Photo -->
+    <div class="avatar">
+      <img
+        src="Passport-size-photo.jpg"
+        alt="Lakshmi Yadav - DevOps Engineer"
+      >
+    </div>
+
+    <h1>Hi, I'm <span>Lakshmi Yadav</span></h1>
+
+    <p>
+      DevOps Engineer | AWS Cloud Engineer<br>
+      Building reliable cloud infrastructure and automated deployments.
+    </p>
+
+    <div class="tags">
+      <span class="tag">AWS CLOUD</span>
+      <span class="tag">DEVOPS</span>
+      <span class="tag">KUBERNETES</span>
+      <span class="tag">CI/CD</span>
+    </div>
+
+    <!-- Resume, Contact and GitHub Buttons -->
+
+    <div class="hero-actions">
+
+      <a href="Lakshmi_Yadav_DevOps_Resume.pdf"
+         class="action-btn resume-btn"
+         download>
+        ↓ DOWNLOAD RESUME
+      </a>
+
+      <a href="tel:+918586820734"
+         class="action-btn">
+        ☎ CONTACT ME
+      </a>
+
+      <a href="https://github.com/Lakshmi1031"
+         class="action-btn github-btn"
+         target="_blank"
+         rel="noopener noreferrer">
+        ◈ GITHUB PROFILE
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- Interactive Terminal -->
+
+  <section class="terminal" aria-label="Interactive portfolio terminal">
+
+    <div class="terminal-head">
+
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <div class="terminal-title">lakshmi@portfolio: ~</div>
+      <div class="terminal-title">bash</div>
+
+    </div>
+
+    <div class="terminal-body">
+
+      <div class="welcome">
+        Welcome to Lakshmi's DevOps Portfolio!<br>
+        Type <span class="yellow-text">help</span> to explore available commands.
+      </div>
+
+      <div id="output" class="output" aria-live="polite"></div>
+
+      <form class="command-line" id="commandForm">
+
+        <label for="command">lakshmi@portfolio:~$</label>
+
+        <input
+          id="command"
+          type="text"
+          placeholder="Type a command..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Enter a portfolio command"
+        >
+
+        <button class="run-button" type="submit">RUN ↵</button>
+
+      </form>
+
+      <div class="shortcuts">
+        <button type="button" data-command="help">help</button>
+        <button type="button" data-command="about">about</button>
+        <button type="button" data-command="skills">skills</button>
+        <button type="button" data-command="projects">projects</button>
+        <button type="button" data-command="experience">experience</button>
+        <button type="button" data-command="contact">contact</button>
+        <button type="button" data-command="resume">resume</button>
+        <button type="button" data-command="github">github</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Information Cards -->
+
+  <section class="info-grid">
+
+    <article class="info-card">
+      <h3>01 / CLOUD</h3>
+      <p>AWS infrastructure, cloud networking, IAM, storage and container orchestration.</p>
+    </article>
+
+    <article class="info-card">
+      <h3>02 / AUTOMATION</h3>
+      <p>CI/CD pipelines, infrastructure as code, GitOps and deployment automation.</p>
+    </article>
+
+    <article class="info-card">
+      <h3>03 / MONITORING</h3>
+      <p>Observability, metrics, dashboards, logs and infrastructure monitoring.</p>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    Designed & built by Lakshmi Yadav<br>
+    © <span id="year"></span> Lakshmi Yadav. All rights reserved.
+  </footer>
+
+</main>
+
+<script>
+
+const output = document.getElementById("output");
+const input = document.getElementById("command");
+const form = document.getElementById("commandForm");
+
+const responses = {
+
+  help: `
+    <div class="line green-text">Available commands:</div>
+    <div class="line"><span class="cyan">about</span> - About me and professional profile</div>
+    <div class="line"><span class="cyan">skills</span> - Technical skills and tools</div>
+    <div class="line"><span class="cyan">projects</span> - Cloud and DevOps projects</div>
+    <div class="line"><span class="cyan">experience</span> - Professional experience</div>
+    <div class="line"><span class="cyan">contact</span> - Contact and social profiles</div>
+    <div class="line"><span class="cyan">resume</span> - Download my professional resume</div>
+    <div class="line"><span class="cyan">github</span> - Open my GitHub profile</div>
+    <div class="line"><span class="cyan">clear</span> - Clear terminal output</div>
+  `,
+
+  about: `
+    <div class="line green-text">[ ABOUT ME ]</div>
+    <div class="line">Hello! I'm Lakshmi Yadav, a DevOps and AWS Cloud Engineer.</div>
+    <div class="line">I have a technical support background and hands-on experience</div>
+    <div class="line">developing cloud, containerization and automation skills.</div>
+    <div class="line">I enjoy building scalable infrastructure, CI/CD workflows,</div>
+    <div class="line">and reliable deployment solutions.</div>
+    <div class="line muted">Location: Pune, India</div>
+  `,
+
+  skills: `
+    <div class="line green-text">[ TECHNICAL SKILLS ]</div>
+    <div class="line"><span class="cyan">AWS:</span> EC2, S3, IAM, VPC, EKS, RDS, Lambda, CloudWatch</div>
+    <div class="line"><span class="cyan">DevOps:</span> Docker, Kubernetes, Terraform, GitHub Actions</div>
+    <div class="line"><span class="cyan">GitOps:</span> Helm, Argo CD, Git, GitHub</div>
+    <div class="line"><span class="cyan">Monitoring:</span> Prometheus, Grafana, CloudWatch</div>
+    <div class="line"><span class="cyan">OS & Scripting:</span> Linux, Bash, Shell Scripting</div>
+  `,
+
+  projects: `
+    <div class="line green-text">[ FEATURED PROJECTS ]</div>
+    <div class="line yellow-text">01. Production-Grade AWS EKS Platform</div>
+    <div class="line">Secure CI/CD, Terraform, EKS, Helm, GitOps with Argo CD,</div>
+    <div class="line">monitoring with Prometheus and Grafana.</div>
+    <div class="line yellow-text">02. AWS Three-Tier Application</div>
+    <div class="line">A web application architecture with frontend, application</div>
+    <div class="line">and database tiers using AWS services.</div>
+    <div class="line yellow-text">03. Automated S3 Backup & Restore</div>
+    <div class="line">Scheduled S3 backup and restore automation using AWS CLI,</div>
+    <div class="line">Linux and cron on Amazon Linux.</div>
+    <div class="line muted">More project details available on GitHub.</div>
+    <div class="line"><a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">Open GitHub →</a></div>
+  `,
+
+  experience: `
+    <div class="line green-text">[ PROFESSIONAL EXPERIENCE ]</div>
+    <div class="line yellow-text">Sony India Pvt. Ltd. | Network Support</div>
+    <div class="line">3.7 years of technical and network support experience,</div>
+    <div class="line">including troubleshooting and application support.</div>
+    <div class="line yellow-text">CoreXtech Pvt. Ltd. | DevOps Engineer Intern</div>
+    <div class="line">Hands-on learning and work with Linux, Docker, Git and GitHub.</div>
+    <div class="line yellow-text">ExLearn Technologies | DevOps Engineer</div>
+    <div class="line">Cloud infrastructure, CI/CD, containers, Terraform,</div>
+    <div class="line">Kubernetes and monitoring technologies.</div>
+    <div class="line muted">Explore my LinkedIn for more professional details.</div>
+    <div class="line"><a href="https://linkedin.com/in/lakshmi-yadav" target="_blank" rel="noopener noreferrer">Open LinkedIn →</a></div>
+  `,
+
+  contact: `
+    <div class="line green-text">[ LET'S CONNECT ]</div>
+    <div class="line">Phone: <a href="tel:+918586820734">+91 8586820734</a></div>
+    <div class="line">Email: <a href="mailto:lakshmiyadav1010@gmail.com">lakshmiyadav1010@gmail.com</a></div>
+    <div class="line">GitHub: <a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">github.com/Lakshmi1031</a></div>
+    <div class="line">LinkedIn: <a href="https://linkedin.com/in/lakshmi-yadav" target="_blank" rel="noopener noreferrer">linkedin.com/in/lakshmi-yadav</a></div>
+    <div class="line">Website: <a href="https://lakshmiyadav.online" target="_blank" rel="noopener noreferrer">lakshmiyadav.online</a></div>
+    <div class="line">Resume: <a href="Lakshmi_Yadav_DevOps_Resume.pdf" download>Download PDF →</a></div>
+  `,
+
+  resume: `
+    <div class="line green-text">[ DOWNLOAD MY RESUME ]</div>
+    <div class="line">Download my latest DevOps Engineer resume:</div>
+    <div class="line">
+      <a href="Lakshmi_Yadav_DevOps_Resume.pdf" download>
+        Download Lakshmi_Yadav_DevOps_Resume.pdf →
+      </a>
+    </div>
+  `,
+
+  github: `
+    <div class="line green-text">[ GITHUB PROFILE ]</div>
+    <div class="line">Explore my repositories and cloud projects.</div>
+    <div class="line">
+      <a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">
+        Open GitHub Profile →
+      </a>
+    </div>
+  `
+};
+
+function addLine(html) {
+  const line = document.createElement("div");
+  line.className = "line";
+  line.innerHTML = html;
+  output.appendChild(line);
+}
+
+function runCommand(rawCommand) {
+
+  const command = rawCommand.trim().toLowerCase();
+
+  if (!command) return;
+
+  addLine(
+    `<span class="prompt">lakshmi@portfolio:~$</span> ${
+      escapeHTML(rawCommand.trim())
+    }`
+  );
+
+  if (command === "clear") {
+    output.innerHTML = "";
+    return;
+  }
+
+  if (responses[command]) {
+
+    const result = document.createElement("div");
+    result.innerHTML = responses[command];
+    output.appendChild(result);
+
+  } else {
+
+    addLine(
+      `<span class="red-text">Command not found:</span> ${
+        escapeHTML(command)
+      }. Type <span class="yellow-text">help</span> to see available commands.`
+    );
+
+  }
+
+  output.scrollTop = output.scrollHeight;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+form.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  runCommand(input.value);
+
+  input.value = "";
+  input.focus();
+
+});
+
+document.querySelectorAll("[data-command]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    runCommand(button.dataset.command);
+    input.focus();
+
+  });
+
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Show help menu when the page opens.
+runCommand("help");
+
+</script>
+
+</body>
+</html>
