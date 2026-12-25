@@ -1,852 +1,1878 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="Lakshmi Yadav - DevOps Engineer and AWS Cloud Engineer. Explore my cloud projects, DevOps skills, experience and resume.">
-<title>Lakshmi Yadav | DevOps Engineer</title>
-
-<style>
-:root {
-  --bg: #080d18;
-  --panel: #101827;
-  --border: #263449;
-  --green: #42e89a;
-  --cyan: #54c8f5;
-  --text: #e5edf7;
-  --muted: #91a1b6;
-  --yellow: #f5cf75;
-  --red: #ff7777;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 50% -20%, #17304b 0%, transparent 55%), var(--bg);
-  color: var(--text);
-  font-family: Consolas, "Courier New", monospace;
-  padding: 28px 18px;
-}
-
-.page {
-  width: min(1050px, 100%);
-  margin: auto;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  color: var(--green);
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.status {
-  color: var(--green);
-  font-size: 12px;
-}
-
-.status::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-  margin-right: 8px;
-  box-shadow: 0 0 10px var(--green);
-}
-
-.hero {
-  text-align: center;
-  padding: 28px 10px 24px;
-}
-
-.avatar {
-  width: 110px;
-  height: 110px;
-  border: 2px solid var(--green);
-  border-radius: 22px;
-  background: linear-gradient(135deg, #123c35, #13243b);
-  display: grid;
-  place-items: center;
-  margin: 0 auto 17px;
-  overflow: hidden;
-  box-shadow: 0 0 35px #42e89a30;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(27px, 5vw, 43px);
-  letter-spacing: -1.5px;
-}
-
-.hero h1 span { color: var(--green); }
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.tags {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-.tag {
-  color: var(--cyan);
-  border: 1px solid #28506b;
-  background: #102438;
-  padding: 7px 11px;
-  border-radius: 6px;
-  font-size: 11px;
-}
-
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
-
-.action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 17px;
-  border-radius: 7px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: bold;
-  border: 1px solid var(--green);
-  background: #143d30;
-  color: var(--green);
-  transition: 0.2s;
-}
-
-.action-btn:hover {
-  background: #1b5941;
-  color: white;
-  transform: translateY(-2px);
-}
-
-.resume-btn {
-  background: #102438;
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-.resume-btn:hover { background: #173d56; color: white; }
-
-.github-btn {
-  background: #171e2b;
-  border-color: #73849b;
-  color: var(--text);
-}
-
-.github-btn:hover { background: #263449; color: white; }
-
-a {
-  color: var(--cyan);
-  text-decoration: none;
-}
-
-a:hover { color: var(--green); }
-
-/* Section headings */
-.content-section { margin-top: 34px; }
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.section-kicker {
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  margin-bottom: 7px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(21px, 3vw, 28px);
-}
-
-.section-description {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  margin: 8px 0 0;
-}
-
-/* Project cards */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 285px;
-  padding: 19px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: linear-gradient(155deg, #121f30, #0d1624 75%);
-  transition: .22s;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--green), transparent 75%);
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  border-color: #42e89a88;
-  box-shadow: 0 14px 36px #0005;
-}
-
-.project-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.project-number {
-  color: var(--green);
-  font-size: 11px;
-}
-
-.project-symbol {
-  display: grid;
-  place-items: center;
-  width: 39px;
-  height: 39px;
-  border: 1px solid #31506a;
-  border-radius: 10px;
-  background: #102438;
-  color: var(--cyan);
-  font-size: 19px;
-}
-
-.project-card h3 {
-  margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.project-card p {
-  margin: 0;
-  color: var(--muted);
-  font: 12px/1.8 Arial, sans-serif;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 17px 0 19px;
-}
-
-.project-tags span {
-  color: #a9dff5;
-  background: #102438;
-  border: 1px solid #28465d;
-  border-radius: 5px;
-  padding: 5px 7px;
-  font: 10px Consolas, monospace;
-}
-
-.project-actions {
-  display: flex;
-  gap: 9px;
-  margin-top: auto;
-  flex-wrap: wrap;
-}
-
-.project-link {
-  display: inline-flex;
-  padding: 8px 10px;
-  border: 1px solid #286b50;
-  border-radius: 6px;
-  color: var(--green);
-  background: #143d3029;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.project-link.secondary {
-  border-color: #3b5069;
-  color: var(--cyan);
-  background: #102438;
-}
-
-/* Skills */
-.skills-section { margin-top: 38px; }
-
-.skill-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.skill-group {
-  padding: 17px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: linear-gradient(145deg, #111d2d, #0c1421);
-}
-
-.skill-group h3 {
-  margin: 0 0 14px;
-  color: var(--green);
-  font-size: 12px;
-}
-
-.skill-items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-}
-
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 91px;
-  padding: 10px 6px;
-  border: 1px solid #26384d;
-  border-radius: 8px;
-  background: #0a1320;
-  transition: .2s;
-}
-
-.skill-item:hover {
-  transform: translateY(-3px);
-  border-color: #42e89a88;
-  background: #102033;
-}
-
-.skill-item img {
-  width: 31px;
-  height: 31px;
-  object-fit: contain;
-}
-
-.skill-item span {
-  color: var(--text);
-  font: 11px Consolas, monospace;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.logo-note {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font: 10px/1.6 Arial, sans-serif;
-}
-
-/* Terminal */
-.terminal {
-  margin-top: 35px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0a111d;
-  box-shadow: 0 20px 65px #0008;
-}
-
-.terminal-head {
-  background: #151f2e;
-  border-bottom: 1px solid var(--border);
-  padding: 13px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.dots { display: flex; gap: 7px; }
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.red { background: #ff6464; }
-.yellow { background: #f5c45c; }
-.green { background: #42d99a; }
-
-.terminal-title {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.terminal-body {
-  padding: 22px;
-  min-height: 330px;
-}
-
-.welcome {
-  color: var(--green);
-  line-height: 1.8;
-  font-size: 13px;
-}
-
-.output {
-  margin-top: 18px;
-  font-size: 13px;
-  line-height: 1.85;
-  overflow-wrap: anywhere;
-}
-
-.line { margin: 4px 0; }
-.prompt { color: var(--green); }
-.muted { color: var(--muted); }
-.cyan { color: var(--cyan); }
-.yellow-text { color: var(--yellow); }
-.green-text { color: var(--green); }
-.red-text { color: var(--red); }
-
-.command-line {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 17px;
-  border-top: 1px solid #263449;
-  padding-top: 17px;
-}
-
-.command-line label {
-  color: var(--green);
-  white-space: nowrap;
-}
-
-.command-line input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-}
-
-.command-line input::placeholder { color: #64748b; }
-
-.run-button {
-  background: #143d30;
-  color: var(--green);
-  border: 1px solid #286b50;
-  border-radius: 6px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-}
-
-.shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.shortcuts button {
-  background: #111e2e;
-  color: var(--cyan);
-  border: 1px solid #2a4058;
-  border-radius: 5px;
-  padding: 7px 10px;
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.shortcuts button:hover {
-  border-color: var(--green);
-  color: var(--green);
-}
-
-/* Professional highlights */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-top: 20px;
-}
-
-.info-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 17px;
-}
-
-.info-card h3 {
-  font-size: 13px;
-  color: var(--green);
-  margin: 0 0 10px;
-}
-
-.info-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin: 25px 0 8px;
-  line-height: 1.8;
-}
-
-@media (max-width: 850px) {
-  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 650px) {
-  body { padding: 17px 11px; }
-  .terminal-body { padding: 15px; }
-  .info-grid, .project-grid, .skill-groups { grid-template-columns: 1fr; }
-  .hero { padding-top: 20px; }
-  .command-line { flex-wrap: wrap; }
-  .command-line input { width: 100%; }
-  .terminal-title { font-size: 10px; }
-  .hero-actions { gap: 9px; }
-  .action-btn { padding: 11px 13px; font-size: 11px; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .avatar { animation: float 3s ease-in-out infinite; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Lakshmi Yadav - Cloud and DevOps Engineer">
+
+    <title>Lakshmi Yadav | Cloud and DevOps Engineer</title>
+
+    <link rel="icon" href="assets/monogram.svg">
+
+    <!-- ==============================
+         CSS START
+    =============================== -->
+
+    <style>
+
+        /* LIGHT THEME */
+
+        :root {
+            --background: #ffffff;
+            --card: #ffffff;
+            --text: #202039;
+            --secondary: #586174;
+            --primary: #6541c7;
+            --primary-hover: #4c28aa;
+            --border: #e4e1f0;
+            --section: #f7f8fc;
+            --hero: linear-gradient(
+                135deg,
+                #f3edff,
+                #eef5ff,
+                #dcfaf4
+            );
+            --shadow: 0 8px 30px rgba(65, 45, 120, 0.08);
+        }
+
+        /* DARK THEME */
+
+        [data-theme="dark"] {
+            --background: #11111e;
+            --card: #202034;
+            --text: #f4f3ff;
+            --secondary: #bdbdd4;
+            --primary: #a78bfa;
+            --primary-hover: #bca7ff;
+            --border: #3a3952;
+            --section: #191928;
+            --hero: linear-gradient(
+                135deg,
+                #21183d,
+                #17172b,
+                #123738
+            );
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* GLOBAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 44px);
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: #6541c7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4c28aa;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #6541c735;
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 78px;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background: #6541c7;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .brand-role {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:not(.btn):hover {
+            color: var(--primary);
+        }
+
+        /* THEME SWITCH BUTTON */
+
+        .theme-btn,
+        .menu-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--section);
+            color: var(--primary);
+            font-size: 23px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: var(--hero);
+            padding: 90px 0;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ddf8ed;
+            color: #06734e;
+            padding: 7px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 30px;
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+        .hero-role {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6vw, 80px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            color: var(--primary);
+            margin-bottom: 22px;
+        }
+
+        .hero h2 {
+            font-size: clamp(22px, 2.5vw, 30px);
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .hero-description {
+            font-size: 17px;
+            color: var(--secondary);
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .location {
+            margin-top: 24px;
+            color: var(--secondary);
+            font-size: 15px;
+        }
+
+        /* PROFILE PHOTO */
+
+        .profile-wrapper {
+            max-width: 400px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .profile-card {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 26px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .profile-info {
+            position: relative;
+            margin: -25px 20px 0;
+            background: var(--card);
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .profile-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .profile-tags span {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* PROFESSIONAL HIGHLIGHTS */
+
+        .highlights {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .highlight-icon {
+            background: #ede9fe;
+            border-radius: 12px;
+            padding: 13px;
+            flex-shrink: 0;
+        }
+
+        .highlight-icon img {
+            width: 27px;
+            height: 27px;
+            display: block;
+        }
+
+        .highlight p {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        /* PROJECT SECTION */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-heading .section-title {
+            margin-bottom: 0;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            font-size: 28px;
+            line-height: 1.3;
+            margin: 15px 0;
+        }
+
+        .project-card p {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .project-logo {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        .architecture img {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: white;
+            display: block;
+        }
+
+        .architecture p {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .tags span {
+            background: #ede9fe;
+            color: #5935b4;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        [data-theme="dark"] .tags span {
+            background: #392e55;
+            color: #d9caff;
+        }
+
+        /* TECHNICAL SKILLS */
+
+        .skills-section {
+            background: var(--section);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+
+        .skill-card:nth-child(1) {
+            --accent: #3284ed;
+        }
+
+        .skill-card:nth-child(2) {
+            --accent: #8b5cf6;
+        }
+
+        .skill-card:nth-child(3) {
+            --accent: #10b981;
+        }
+
+        .skill-card:nth-child(4) {
+            --accent: #f59e0b;
+        }
+
+        .skill-card:nth-child(5) {
+            --accent: #6366f1;
+        }
+
+        .skill-card:nth-child(6) {
+            --accent: #ec4899;
+        }
+
+        .skill-card h3 {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-icon img {
+            width: 27px;
+            height: 27px;
+            filter: brightness(0) invert(1);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-list span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--section);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .skill-list img {
+            width: 23px;
+            height: 23px;
+            object-fit: contain;
+            background: white;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        /* EXPERIENCE SECTION */
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .experience-card,
+        .education-card {
+            padding: 32px;
+            border-radius: 18px;
+            background: var(--section);
+            border: 1px solid var(--border);
+        }
+
+        .experience-card {
+            border-left: 5px solid var(--primary);
+        }
+
+        .experience-card h3,
+        .education-card h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .experience-card p,
+        .education-card p {
+            color: var(--secondary);
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+
+        .experience-years {
+            color: var(--primary);
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-section {
+            background: var(--hero);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .contact-description {
+            font-size: 17px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .contact-card {
+            background: var(--card);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .email-address {
+            font-size: clamp(17px, 2vw, 23px);
+            font-weight: 700;
+            color: var(--primary);
+            overflow-wrap: anywhere;
+        }
+
+        .email-address:hover {
+            text-decoration: underline;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .phone-number {
+            margin-top: 20px;
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        #copyMessage {
+            font-size: 14px;
+            color: var(--secondary);
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .footer-content a:hover {
+            color: var(--primary);
+        }
+
+        /* TABLET RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+
+            .menu-btn {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--card);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 25px;
+                gap: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-container {
+                gap: 35px;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            section {
+                padding: 55px 0;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .skills-grid,
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-wrapper {
+                max-width: 330px;
+            }
+
+            .project-card,
+            .contact-card,
+            .experience-card,
+            .education-card {
+                padding: 22px;
+            }
+
+            .hero-buttons,
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn,
+            .contact-buttons .btn {
+                width: 100%;
+            }
+
+            .navbar {
+                gap: 8px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand-name {
+                font-size: 16px;
+            }
+
+            .brand-role {
+                font-size: 11px;
+            }
+
+            .logo {
+                width: 39px;
+                height: 39px;
+            }
+
+            .theme-btn,
+            .menu-btn {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+    <!-- CSS END -->
+
+    <!-- Load saved theme before displaying the page -->
+
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    "dark"
+                );
+            }
+        } catch (error) {
+            // Use the default light theme.
+        }
+    </script>
+
 </head>
 
-<body>
-<main class="page">
+<body id="top">
 
-  <div class="topbar">
-    <div class="brand">LAKSHMI.DEV</div>
-    <div class="status">OPEN TO OPPORTUNITIES</div>
-  </div>
+    <!-- ==============================
+         NAVIGATION BAR
+    =============================== -->
 
-  <header class="hero">
-    <div class="avatar">
-      <img src="Passport-size-photo.jpg"
-           alt="Lakshmi Yadav - DevOps Engineer">
-    </div>
+    <header>
 
-    <h1>Hi, I'm <span>Lakshmi Yadav</span></h1>
+        <div class="container navbar">
 
-    <p>
-      DevOps Engineer | AWS Cloud Engineer<br>
-      Building reliable cloud infrastructure and automated deployments.
-    </p>
+            <a href="#top" class="brand">
 
-    <div class="tags">
-      <span class="tag">AWS CLOUD</span>
-      <span class="tag">DEVOPS</span>
-      <span class="tag">KUBERNETES</span>
-      <span class="tag">CI/CD</span>
-    </div>
+                <div class="logo">LY.</div>
 
-    <div class="hero-actions">
-      <a href="Lakshmi_Yadav_DevOps_Resume.pdf"
-         class="action-btn resume-btn" download>
-        ↓ DOWNLOAD RESUME
-      </a>
+                <div>
+                    <div class="brand-name">
+                        Lakshmi Yadav
+                    </div>
 
-      <a href="tel:+918586820734" class="action-btn">
-        ☎ CONTACT ME
-      </a>
+                    <div class="brand-role">
+                        Cloud and DevOps Engineer
+                    </div>
+                </div>
 
-      <a href="https://github.com/Lakshmi1031"
-         class="action-btn github-btn"
-         target="_blank" rel="noopener noreferrer">
-        ◈ GITHUB PROFILE
-      </a>
-    </div>
-  </header>
+            </a>
 
-  <!-- Featured Projects -->
-  <section class="content-section">
-    <div class="section-heading">
-      <div>
-        <div class="section-kicker">What I've built</div>
-        <h2>Featured Projects</h2>
-        <p class="section-description">
-          Hands-on cloud infrastructure, automation and DevOps projects.
-        </p>
-      </div>
-    </div>
+            <nav id="navigation">
 
-    <div class="project-grid">
+                <a href="#about">About</a>
 
-      <article class="project-card">
-        <div class="project-top">
-          <span class="project-number">PROJECT 01</span>
-          <span class="project-symbol">☁</span>
+                <a href="#projects">Projects</a>
+
+                <a href="#skills">Skills</a>
+
+                <a href="#experience">Experience</a>
+
+                <a href="#contact"
+                   class="btn btn-primary"
+                   onclick="showContact()">
+                    Contact Me
+                </a>
+
+            </nav>
+
+            <button class="menu-btn"
+                    id="menuButton"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navigation">
+                ☰
+            </button>
+
+            <button class="theme-btn"
+                    id="themeButton"
+                    aria-label="Switch to dark theme"
+                    title="Switch theme">
+                ☾
+            </button>
+
         </div>
-        <h3>Production-Grade AWS EKS Platform</h3>
-        <p>
-          Secure CI/CD and GitOps automation for Kubernetes workloads
-          using AWS infrastructure and monitoring.
-        </p>
-        <div class="project-tags">
-          <span>AWS EKS</span>
-          <span>Terraform</span>
-          <span>Docker</span>
-          <span>Helm</span>
-          <span>Argo CD</span>
-          <span>Prometheus</span>
-          <span>Grafana</span>
+
+    </header>
+
+    <main>
+
+        <!-- ==============================
+             ABOUT / HERO SECTION
+        =============================== -->
+
+        <section class="hero" id="about">
+
+            <div class="container hero-container">
+
+                <div>
+
+                    <div class="availability">
+
+                        <span class="status-dot"></span>
+
+                        Open to opportunities
+
+                    </div>
+
+                    <p class="hero-role">
+                        Cloud and DevOps Engineer
+                    </p>
+
+                    <h1>Lakshmi Yadav</h1>
+
+                    <h2>
+                        Building reliable cloud infrastructure
+                        and automating the path from code
+                        to production.
+                    </h2>
+
+                    <p class="hero-description">
+                        I specialize in building scalable and
+                        highly available AWS infrastructure
+                        using Terraform, Docker and Kubernetes.
+                        I automate application deployments
+                        through CI/CD pipelines and GitOps
+                        workflows with a focus on security,
+                        reliability and observability.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects"
+                           class="btn btn-primary">
+
+                            Explore My Project
+
+                        </a>
+
+                        <!-- RESUME DOWNLOAD -->
+
+                        <a href="assets/Lakshmi_Yadav_DevOps_Resume.pdf"
+                           class="btn btn-secondary"
+                           download>
+
+                            Download Resume
+
+                        </a>
+
+                    </div>
+
+                    <p class="location">
+                        Pune · Maharashtra · India
+                    </p>
+
+                </div>
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="profile-wrapper">
+
+                    <div class="profile-card">
+
+                        <img src="assets/lakshmi.jpg"
+                             alt="Lakshmi Yadav">
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h3>Lakshmi Yadav</h3>
+
+                        <p>Cloud and DevOps Engineer</p>
+
+                    </div>
+
+                    <div class="profile-tags">
+
+                        <span>AWS</span>
+                        <span>Terraform</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>GitOps</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             PROFESSIONAL HIGHLIGHTS
+        =============================== -->
+
+        <section class="highlights">
+
+            <div class="container highlight-grid">
+
+                <div class="highlight">
+
+                    <div class="highlight-icon">
+                        <img src="assets/cloud.svg" alt="">
+                    </div>
+
+                    <div>
+                        <h3>Cloud Infrastructure</h3>
+                        <p>AWS · Terraform · Networking</p>
+                    </div>
+
+                </div>
+
+                <div class="highlight">
+
+                    <div class="highlight-icon">
+                        <img src="assets/git-branch.svg" alt="">
+                    </div>
+
+                    <div>
+                        <h3>Continuous Delivery</h3>
+                        <p>GitHub Actions · Helm · Argo CD</p>
+                    </div>
+
+                </div>
+
+                <div class="highlight">
+
+                    <div class="highlight-icon">
+                        <img src="assets/activity.svg" alt="">
+                    </div>
+
+                    <div>
+                        <h3>Monitoring & Observability</h3>
+                        <p>Prometheus · Grafana · CloudWatch</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             FEATURED PROJECT
+        =============================== -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            Project Portfolio
+                        </p>
+
+                        <h2 class="section-title">
+                            Featured Project
+                        </h2>
+
+                    </div>
+
+                    <!-- GITHUB PROFILE -->
+
+                    <a href="https://github.com/Lakshmi1031"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+
+                        View GitHub Profile
+
+                    </a>
+
+                </div>
+
+                <!-- AWS EKS PROJECT TILE -->
+
+                <a class="project-card"
+                   href="https://github.com/Lakshmi1031/production-grade-aws-eks-platform-"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div>
+
+                        <img src="assets/kubernetes.svg"
+                             class="project-logo"
+                             alt="Kubernetes">
+
+                        <h3>
+                            Production-Grade AWS EKS Platform
+                        </h3>
+
+                        <p>
+                            Designed and deployed a highly
+                            available and scalable Kubernetes
+                            platform on Amazon EKS across
+                            multiple Availability Zones using
+                            Terraform as Infrastructure as Code.
+                        </p>
+
+                        <p>
+                            Implemented secure CI/CD pipelines
+                            using GitHub Actions with AWS OIDC
+                            authentication. Containerized
+                            applications using Docker and
+                            stored container images in
+                            Amazon ECR.
+                        </p>
+
+                        <p>
+                            Implemented GitOps-based application
+                            deployments using Argo CD and Helm
+                            for automated Kubernetes deployment
+                            and synchronization.
+                        </p>
+
+                        <p>
+                            Configured Prometheus and Grafana
+                            for infrastructure monitoring,
+                            application metrics and
+                            observability.
+                        </p>
+
+                        <!-- PROJECT TECHNOLOGIES -->
+
+                        <div class="tags">
+
+                            <span>AWS</span>
+                            <span>Amazon EKS</span>
+                            <span>Terraform</span>
+                            <span>Docker</span>
+                            <span>Kubernetes</span>
+                            <span>GitHub Actions</span>
+                            <span>CI/CD</span>
+                            <span>GitOps</span>
+                            <span>Argo CD</span>
+                            <span>Helm</span>
+                            <span>Prometheus</span>
+                            <span>Grafana</span>
+
+                        </div>
+
+                        <span class="btn btn-primary">
+                            View Project on GitHub
+                        </span>
+
+                    </div>
+
+                    <!-- ARCHITECTURE DIAGRAM -->
+
+                    <div class="architecture">
+
+                        <img src="assets/eks-architecture.png"
+                             alt="Production-grade AWS EKS architecture"
+                             loading="lazy">
+
+                        <p>
+                            AWS EKS Architecture
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             TECHNICAL SKILLS
+        =============================== -->
+
+        <section id="skills" class="skills-section">
+
+            <div class="container">
+
+                <p class="section-label">
+                    Technical Expertise
+                </p>
+
+                <h2 class="section-title">
+                    Technical Skills
+                </h2>
+
+                <div class="skills-grid">
+
+                    <!-- CLOUD AND INFRASTRUCTURE -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/cloud.svg" alt="">
+                        </div>
+
+                        <h3>Cloud & Infrastructure</h3>
+
+                        <div class="skill-list">
+
+                            <span>
+                                <img src="assets/aws.svg" alt="">
+                                AWS
+                            </span>
+
+                            <span>
+                                <img src="assets/terraform.svg" alt="">
+                                Terraform
+                            </span>
+
+                            <span>EC2</span>
+                            <span>S3</span>
+                            <span>VPC</span>
+                            <span>IAM</span>
+                            <span>RDS</span>
+                            <span>Route 53</span>
+                            <span>Lambda</span>
+                            <span>CloudFront</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTAINERS AND ORCHESTRATION -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/boxes.svg" alt="">
+                        </div>
+
+                        <h3>Containers & Orchestration</h3>
+
+                        <div class="skill-list">
+
+                            <span>
+                                <img src="assets/docker.svg" alt="">
+                                Docker
+                            </span>
+
+                            <span>
+                                <img src="assets/kubernetes.svg" alt="">
+                                Kubernetes
+                            </span>
+
+                            <span>
+                                <img src="assets/helm.svg" alt="">
+                                Helm
+                            </span>
+
+                            <span>Amazon EKS</span>
+                            <span>Amazon ECR</span>
+                            <span>Docker Hub</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CI/CD AND GITOPS -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/git-branch.svg" alt="">
+                        </div>
+
+                        <h3>CI/CD & GitOps</h3>
+
+                        <div class="skill-list">
+
+                            <span>
+                                <img src="assets/githubactions.svg" alt="">
+                                GitHub Actions
+                            </span>
+
+                            <span>
+                                <img src="assets/jenkins.svg" alt="">
+                                Jenkins
+                            </span>
+
+                            <span>
+                                <img src="assets/argocd.svg" alt="">
+                                Argo CD
+                            </span>
+
+                            <span>
+                                <img src="assets/git.svg" alt="">
+                                Git
+                            </span>
+
+                            <span>
+                                <img src="assets/github.svg" alt="">
+                                GitHub
+                            </span>
+
+                            <span>GitOps</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MONITORING -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/activity.svg" alt="">
+                        </div>
+
+                        <h3>Monitoring & Observability</h3>
+
+                        <div class="skill-list">
+
+                            <span>
+                                <img src="assets/prometheus.svg" alt="">
+                                Prometheus
+                            </span>
+
+                            <span>
+                                <img src="assets/grafana.svg" alt="">
+                                Grafana
+                            </span>
+
+                            <span>CloudWatch</span>
+                            <span>CloudTrail</span>
+                            <span>Loki</span>
+                            <span>Promtail</span>
+                            <span>SNS</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OS AND SCRIPTING -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/terminal.svg" alt="">
+                        </div>
+
+                        <h3>OS & Scripting</h3>
+
+                        <div class="skill-list">
+
+                            <span>
+                                <img src="assets/linux.svg" alt="">
+                                Linux
+                            </span>
+
+                            <span>
+                                <img src="assets/bash.svg" alt="">
+                                Bash
+                            </span>
+
+                            <span>Ubuntu</span>
+                            <span>WSL</span>
+                            <span>YAML</span>
+                            <span>Cron</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SECURITY -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-icon">
+                            <img src="assets/shield-check.svg" alt="">
+                        </div>
+
+                        <h3>Security & Operations</h3>
+
+                        <div class="skill-list">
+
+                            <span>AWS OIDC</span>
+                            <span>IAM</span>
+                            <span>Secrets Management</span>
+                            <span>Vulnerability Scanning</span>
+                            <span>Log Rotation</span>
+                            <span>Encryption</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             WORK EXPERIENCE
+        =============================== -->
+
+        <section id="experience">
+
+            <div class="container">
+
+                <p class="section-label">
+                    Professional Journey
+                </p>
+
+                <h2 class="section-title">
+                    Work Experience
+                </h2>
+
+                <div class="experience-grid">
+
+                    <div class="experience-card">
+
+                        <div class="experience-years">
+                            3.7 Years
+                        </div>
+
+                        <h3>Cloud and DevOps Engineering</h3>
+
+                        <p>
+                            Cloud and DevOps Engineer with
+                            3.7 years of experience in deploying,
+                            managing and maintaining scalable
+                            and highly available cloud
+                            infrastructure and applications.
+                        </p>
+
+                        <p>
+                            Experienced in provisioning AWS
+                            infrastructure using Terraform,
+                            containerizing applications with
+                            Docker and managing Kubernetes
+                            workloads on Amazon EKS.
+                        </p>
+
+                        <p>
+                            Hands-on experience implementing
+                            automated CI/CD pipelines using
+                            GitHub Actions and GitOps-based
+                            deployments using Argo CD and Helm.
+                        </p>
+
+                        <p>
+                            Experienced in infrastructure
+                            monitoring, application observability
+                            and troubleshooting using Prometheus,
+                            Grafana and AWS CloudWatch.
+                        </p>
+
+                    </div>
+
+                    <!-- EDUCATION -->
+
+                    <div class="education-card">
+
+                        <p class="section-label">
+                            Education
+                        </p>
+
+                        <h3>B.Tech</h3>
+
+                        <p>
+                            Electronics & Communication
+                            Engineering
+                        </p>
+
+                        <p>
+                            J.C. Bose University of Science
+                            and Technology, YMCA, Faridabad
+                        </p>
+
+                        <a href="assets/Lakshmi_Yadav_DevOps_Resume.pdf"
+                           class="btn btn-primary"
+                           download>
+
+                            Download Resume
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             CONTACT SECTION
+        =============================== -->
+
+        <section id="contact" class="contact-section">
+
+            <div class="container contact-container">
+
+                <div>
+
+                    <p class="section-label">
+                        Get in Touch
+                    </p>
+
+                    <h2 class="section-title">
+                        Let's work together.
+                    </h2>
+
+                    <p class="contact-description">
+                        Looking for a Cloud and DevOps Engineer?
+                        I am open to new opportunities and
+                        professional collaborations.
+                    </p>
+
+                    <!-- CONTACT NUMBER BUTTON -->
+
+                    <button class="btn btn-primary"
+                            id="contactButton"
+                            onclick="showContact()"
+                            aria-expanded="false"
+                            aria-controls="phoneNumber">
+
+                        Contact Me
+
+                    </button>
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="phone-number"
+                         id="phoneNumber"
+                         hidden>
+
+                        <a href="tel:+918586820734">
+                            +91 8586820734
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL CARD -->
+
+                <div class="contact-card">
+
+                    <p class="section-label">
+                        Email Address
+                    </p>
+
+                    <a href="mailto:lakshmiyadav1010@gmail.com"
+                       class="email-address"
+                       id="emailAddress">
+
+                        lakshmiyadav1010@gmail.com
+
+                    </a>
+
+                    <div class="contact-buttons">
+
+                        <!-- OPEN GMAIL -->
+
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lakshmiyadav1010%40gmail.com"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-primary">
+
+                            Open Gmail
+
+                        </a>
+
+                        <!-- COPY EMAIL -->
+
+                        <button class="btn btn-secondary"
+                                onclick="copyEmail()">
+
+                            Copy Email
+
+                        </button>
+
+                    </div>
+
+                    <p id="copyMessage" role="status">
+                        Click the email address to open
+                        your default email application.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+
+                <strong>Lakshmi Yadav</strong>
+
+                <p>Cloud and DevOps Engineer</p>
+
+            </div>
+
+            <p>
+                © <span id="year"></span>
+                Lakshmi Yadav. All rights reserved.
+            </p>
+
+            <a href="#top">
+                Back to Top
+            </a>
+
         </div>
-        <div class="project-actions">
-          <a class="project-link"
-             href="https://github.com/Lakshmi1031"
-             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
-        </div>
-      </article>
 
-      <article class="project-card">
-        <div class="project-top">
-          <span class="project-number">PROJECT 02</span>
-          <span class="project-symbol">▣</span>
-        </div>
-        <h3>AWS Three-Tier Application</h3>
-        <p>
-          A three-tier web application architecture with frontend,
-          application and database layers using AWS services.
-        </p>
-        <div class="project-tags">
-          <span>AWS</span>
-          <span>EC2</span>
-          <span>VPC</span>
-          <span>RDS</span>
-          <span>Networking</span>
-        </div>
-        <div class="project-actions">
-          <a class="project-link"
-             href="https://github.com/Lakshmi1031"
-             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
-        </div>
-      </article>
+    </footer>
 
-      <article class="project-card">
-        <div class="project-top">
-          <span class="project-number">PROJECT 03</span>
-          <span class="project-symbol">↻</span>
-        </div>
-        <h3>Automated S3 Backup & Restore</h3>
-        <p>
-          Scheduled S3 backup and restore automation using AWS CLI,
-          Linux and cron on Amazon Linux.
-        </p>
-        <div class="project-tags">
-          <span>AWS S3</span>
-          <span>AWS CLI</span>
-          <span>Linux</span>
-          <span>Bash</span>
-          <span>Cron</span>
-        </div>
-        <div class="project-actions">
-          <a class="project-link"
-             href="https://github.com/Lakshmi1031"
-             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
-        </div>
-      </article>
+    <!-- ==============================
+         JAVASCRIPT START
+    =============================== -->
 
-    </div>
-  </section>
+    <script>
 
-  <!-- Technical Skills -->
-  <section class="skills-section">
-    <div class="section-heading">
-      <div>
-        <div class="section-kicker">Tools & technologies</div>
-        <h2>Technical Skills</h2>
-        <p class="section-description">
-          Technologies and tools I use across cloud and DevOps workflows.
-        </p>
-      </div>
-    </div>
+        // --------------------------------
+        // LIGHT AND DARK THEME
+        // --------------------------------
 
-    <div class="skill-groups">
+        const themeButton =
+            document.getElementById("themeButton");
 
-      <div class="skill-group">
-        <h3>Cloud & Infrastructure</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonwebservices/FF9900" alt="AWS"><span>AWS</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/terraform/7B42BC" alt="Terraform"><span>Terraform</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux"><span>Linux</span></div>
-        </div>
-      </div>
+        function updateThemeIcon() {
 
-      <div class="skill-group">
-        <h3>Containers & Orchestration</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes"><span>Kubernetes</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="Helm"><span>Helm</span></div>
-        </div>
-      </div>
+            const isDark =
+                document.documentElement.getAttribute(
+                    "data-theme"
+                ) === "dark";
 
-      <div class="skill-group">
-        <h3>CI/CD & GitOps</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/jenkins/D24939" alt="Jenkins"><span>Jenkins</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"><span>GitHub</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/argo/EF7B4D" alt="Argo CD"><span>Argo CD</span></div>
-        </div>
-      </div>
+            themeButton.textContent = isDark ? "☀" : "☾";
 
-      <div class="skill-group">
-        <h3>Monitoring & Observability</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="Prometheus"><span>Prometheus</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="Grafana"><span>Grafana</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazoncloudwatch/FF4F8B" alt="CloudWatch"><span>CloudWatch</span></div>
-        </div>
-      </div>
+            const label = isDark
+                ? "Switch to light theme"
+                : "Switch to dark theme";
 
-      <div class="skill-group">
-        <h3>Operating Systems & Scripting</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git"><span>Git</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="Bash"><span>Bash</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python"><span>Python</span></div>
-        </div>
-      </div>
+            themeButton.title = label;
 
-      <div class="skill-group">
-        <h3>AWS Services</h3>
-        <div class="skill-items">
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonec2/FF9900" alt="EC2"><span>EC2</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazons3/569A31" alt="S3"><span>S3</span></div>
-          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonrds/527FFF" alt="RDS"><span>RDS</span></div>
-        </div>
-      </div>
+            themeButton.setAttribute(
+                "aria-label",
+                label
+            );
+        }
 
-    </div>
+        themeButton.addEventListener("click", function () {
 
-    <p class="logo-note">
-      Tool logos are loaded from Simple Icons CDN and require an internet
-      connection. Tool names remain visible if an icon cannot load.
-    </p>
-  </section>
+            const currentTheme =
+                document.documentElement.getAttribute(
+                    "data-theme"
+                );
 
-  <!-- Interactive Terminal -->
-  <section class="terminal" aria-label="Interactive portfolio terminal">
-    <div class="terminal-head">
-      <div class="dots">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <div class="terminal-title">lakshmi@portfolio: ~</div>
-      <div class="terminal-title">bash</div>
-    </div>
+            const newTheme = currentTheme === "dark"
+                ? "light"
+                : "dark";
 
-    <div class="terminal-body">
-      <div class="welcome">
-        Welcome to Lakshmi's DevOps Portfolio!<br>
-        Type <span class="yellow-text">help</span> to explore available commands.
-      </div>
+            document.documentElement.setAttribute(
+                "data-theme",
+                newTheme
+            );
 
-      <div id="output" class="output" aria-live="polite"></div>
+            try {
+                localStorage.setItem("theme", newTheme);
+            } catch (error) {
+                // Theme still works without local storage.
+            }
 
-      <form class="command-line" id="commandForm">
-        <label for="command">lakshmi@portfolio:~$</label>
-        <input id="command" type="text"
-               placeholder="Type a command..."
-               autocomplete="off"
-               spellcheck="false"
-               aria-label="Enter a portfolio command">
-        <button class="run-button" type="submit">RUN ↵</button>
-      </form>
+            updateThemeIcon();
 
-      <div class="shortcuts">
-        <button type="button" data-command="help">help</button>
-        <button type="button" data-command="about">about</button>
-        <button type="button" data-command="skills">skills</button>
-        <button type="button" data-command="projects">projects</button>
-        <button type="button" data-command="experience">experience</button>
-        <button type="button" data-command="contact">contact</button>
-        <button type="button" data-command="resume">resume</button>
-        <button type="button" data-command="github">github</button>
-      </div>
-    </div>
-  </section>
+        });
 
-  <!-- Professional Highlights -->
-  <section class="info-grid">
-    <article class="info-card">
-      <h3>01 / CLOUD</h3>
-      <p>AWS infrastructure, cloud networking, IAM, storage and Kubernetes-based workloads.</p>
-    </article>
-    <article class="info-card">
-      <h3>02 / AUTOMATION</h3>
-      <p>CI/CD pipelines, Terraform infrastructure as code, GitOps and deployment automation.</p>
-    </article>
-    <article class="info-card">
-      <h3>03 / OBSERVABILITY</h3>
-      <p>Metrics, dashboards, logs and infrastructure monitoring with Prometheus and Grafana.</p>
-    </article>
-  </section>
+        updateThemeIcon();
 
-  <footer class="footer">
-    Designed & built by Lakshmi Yadav<br>
-    © <span id="year"></span> Lakshmi Yadav. All rights reserved.
-  </footer>
 
-</main>
+        // --------------------------------
+        // DISPLAY CONTACT NUMBER
+        // --------------------------------
+
+        function showContact() {
+
+            const phone =
+                document.getElementById("phoneNumber");
+
+            phone.hidden = false;
+
+            document.getElementById("contactButton")
+                .setAttribute("aria-expanded", "true");
+
+        }
+
+
+        // --------------------------------
+        // COPY EMAIL ADDRESS
+        // --------------------------------
+
+        async function copyEmail() {
+
+            const emailElement =
+                document.getElementById("emailAddress");
+
+            const email =
+                emailElement.textContent.trim();
+
+            const message =
+                document.getElementById("copyMessage");
+
+            try {
+
+                await navigator.clipboard.writeText(email);
+
+                message.textContent =
+                    "Email address copied successfully!";
+
+                message.style.color =
+                    "var(--primary)";
+
+            } catch (error) {
+
+                const range = document.createRange();
+
+                range.selectNodeContents(emailElement);
+
+                const selection = window.getSelection();
+
+                selection.removeAllRanges();
+                selection.addRange(range);
+
+                message.textContent =
+                    "Email selected. Please copy it manually.";
+
+            }
+
+        }
+
+
+        // --------------------------------
+        // MOBILE NAVIGATION MENU
+        // --------------------------------
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navigation =
+            document.getElementById("navigation");
+
+        function closeMenu() {
+
+            navigation.classList.remove("active");
+
+            menuButton.textContent = "☰";
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
+
+        }
+
+        menuButton.addEventListener("click", function () {
+
+            const isOpen =
+                navigation.classList.toggle("active");
+
+            menuButton.textContent = isOpen ? "×" : "☰";
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation"
+                    : "Open navigation"
+            );
+
+        });
+
+        navigation.querySelectorAll("a").forEach(
+            function (link) {
+
+                link.addEventListener("click", closeMenu);
+
+            }
+        );
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+
+        // --------------------------------
+        // AUTOMATIC COPYRIGHT YEAR
+        // --------------------------------
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+    <!-- JAVASCRIPT END -->
+
+</body>
+
+</html>
