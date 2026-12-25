@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +11,6 @@
 :root {
   --bg: #080d18;
   --panel: #101827;
-  --panel2: #0b1321;
   --border: #263449;
   --green: #42e89a;
   --cyan: #54c8f5;
@@ -27,9 +25,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% -20%, #17304b 0%, transparent 55%),
-    var(--bg);
+  background: radial-gradient(ellipse at 50% -20%, #17304b 0%, transparent 55%), var(--bg);
   color: var(--text);
   font-family: Consolas, "Courier New", monospace;
   padding: 28px 18px;
@@ -75,8 +71,6 @@ body {
   text-align: center;
   padding: 28px 10px 24px;
 }
-
-/* Profile Photo */
 
 .avatar {
   width: 110px;
@@ -129,8 +123,6 @@ body {
   font-size: 11px;
 }
 
-/* Professional Action Buttons */
-
 .hero-actions {
   display: flex;
   justify-content: center;
@@ -168,10 +160,7 @@ body {
   color: var(--cyan);
 }
 
-.resume-btn:hover {
-  background: #173d56;
-  color: white;
-}
+.resume-btn:hover { background: #173d56; color: white; }
 
 .github-btn {
   background: #171e2b;
@@ -179,14 +168,228 @@ body {
   color: var(--text);
 }
 
-.github-btn:hover {
-  background: #263449;
-  color: white;
+.github-btn:hover { background: #263449; color: white; }
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover { color: var(--green); }
+
+/* Section headings */
+.content-section { margin-top: 34px; }
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-kicker {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(21px, 3vw, 28px);
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 285px;
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(155deg, #121f30, #0d1624 75%);
+  transition: .22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent 75%);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #42e89a88;
+  box-shadow: 0 14px 36px #0005;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.project-number {
+  color: var(--green);
+  font-size: 11px;
+}
+
+.project-symbol {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #31506a;
+  border-radius: 10px;
+  background: #102438;
+  color: var(--cyan);
+  font-size: 19px;
+}
+
+.project-card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  font: 12px/1.8 Arial, sans-serif;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0 19px;
+}
+
+.project-tags span {
+  color: #a9dff5;
+  background: #102438;
+  border: 1px solid #28465d;
+  border-radius: 5px;
+  padding: 5px 7px;
+  font: 10px Consolas, monospace;
+}
+
+.project-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.project-link {
+  display: inline-flex;
+  padding: 8px 10px;
+  border: 1px solid #286b50;
+  border-radius: 6px;
+  color: var(--green);
+  background: #143d3029;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.project-link.secondary {
+  border-color: #3b5069;
+  color: var(--cyan);
+  background: #102438;
+}
+
+/* Skills */
+.skills-section { margin-top: 38px; }
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.skill-group {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #111d2d, #0c1421);
+}
+
+.skill-group h3 {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.skill-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 91px;
+  padding: 10px 6px;
+  border: 1px solid #26384d;
+  border-radius: 8px;
+  background: #0a1320;
+  transition: .2s;
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+  border-color: #42e89a88;
+  background: #102033;
+}
+
+.skill-item img {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+
+.skill-item span {
+  color: var(--text);
+  font: 11px Consolas, monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.logo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: 10px/1.6 Arial, sans-serif;
 }
 
 /* Terminal */
-
 .terminal {
+  margin-top: 35px;
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -239,7 +442,6 @@ body {
 }
 
 .line { margin: 4px 0; }
-
 .prompt { color: var(--green); }
 .muted { color: var(--muted); }
 .cyan { color: var(--cyan); }
@@ -270,7 +472,6 @@ body {
   color: var(--text);
   font: inherit;
   font-size: 13px;
-  caret-color: var(--green);
 }
 
 .command-line input::placeholder { color: #64748b; }
@@ -285,8 +486,6 @@ body {
   font: inherit;
   font-size: 12px;
 }
-
-.run-button:hover { background: #1b5941; }
 
 .shortcuts {
   display: flex;
@@ -311,8 +510,7 @@ body {
   color: var(--green);
 }
 
-/* Information Cards */
-
+/* Professional highlights */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -348,19 +546,14 @@ body {
   line-height: 1.8;
 }
 
-a {
-  color: var(--cyan);
-  text-decoration: none;
+@media (max-width: 850px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-a:hover { color: var(--green); }
-
-/* Mobile Responsive */
 
 @media (max-width: 650px) {
   body { padding: 17px 11px; }
   .terminal-body { padding: 15px; }
-  .info-grid { grid-template-columns: 1fr; }
+  .info-grid, .project-grid, .skill-groups { grid-template-columns: 1fr; }
   .hero { padding-top: 20px; }
   .command-line { flex-wrap: wrap; }
   .command-line input { width: 100%; }
@@ -371,7 +564,6 @@ a:hover { color: var(--green); }
 
 @media (prefers-reduced-motion: no-preference) {
   .avatar { animation: float 3s ease-in-out infinite; }
-
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -385,17 +577,13 @@ a:hover { color: var(--green); }
 
   <div class="topbar">
     <div class="brand">LAKSHMI.DEV</div>
-    <div class="status">SYSTEM ONLINE</div>
+    <div class="status">OPEN TO OPPORTUNITIES</div>
   </div>
 
   <header class="hero">
-
-    <!-- Profile Photo -->
     <div class="avatar">
-      <img
-        src="Passport-size-photo.jpg"
-        alt="Lakshmi Yadav - DevOps Engineer"
-      >
+      <img src="Passport-size-photo.jpg"
+           alt="Lakshmi Yadav - DevOps Engineer">
     </div>
 
     <h1>Hi, I'm <span>Lakshmi Yadav</span></h1>
@@ -412,51 +600,204 @@ a:hover { color: var(--green); }
       <span class="tag">CI/CD</span>
     </div>
 
-    <!-- Resume, Contact and GitHub Buttons -->
-
     <div class="hero-actions">
-
       <a href="Lakshmi_Yadav_DevOps_Resume.pdf"
-         class="action-btn resume-btn"
-         download>
+         class="action-btn resume-btn" download>
         ↓ DOWNLOAD RESUME
       </a>
 
-      <a href="tel:+918586820734"
-         class="action-btn">
+      <a href="tel:+918586820734" class="action-btn">
         ☎ CONTACT ME
       </a>
 
       <a href="https://github.com/Lakshmi1031"
          class="action-btn github-btn"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
         ◈ GITHUB PROFILE
       </a>
+    </div>
+  </header>
+
+  <!-- Featured Projects -->
+  <section class="content-section">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">What I've built</div>
+        <h2>Featured Projects</h2>
+        <p class="section-description">
+          Hands-on cloud infrastructure, automation and DevOps projects.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-number">PROJECT 01</span>
+          <span class="project-symbol">☁</span>
+        </div>
+        <h3>Production-Grade AWS EKS Platform</h3>
+        <p>
+          Secure CI/CD and GitOps automation for Kubernetes workloads
+          using AWS infrastructure and monitoring.
+        </p>
+        <div class="project-tags">
+          <span>AWS EKS</span>
+          <span>Terraform</span>
+          <span>Docker</span>
+          <span>Helm</span>
+          <span>Argo CD</span>
+          <span>Prometheus</span>
+          <span>Grafana</span>
+        </div>
+        <div class="project-actions">
+          <a class="project-link"
+             href="https://github.com/Lakshmi1031"
+             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-number">PROJECT 02</span>
+          <span class="project-symbol">▣</span>
+        </div>
+        <h3>AWS Three-Tier Application</h3>
+        <p>
+          A three-tier web application architecture with frontend,
+          application and database layers using AWS services.
+        </p>
+        <div class="project-tags">
+          <span>AWS</span>
+          <span>EC2</span>
+          <span>VPC</span>
+          <span>RDS</span>
+          <span>Networking</span>
+        </div>
+        <div class="project-actions">
+          <a class="project-link"
+             href="https://github.com/Lakshmi1031"
+             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-number">PROJECT 03</span>
+          <span class="project-symbol">↻</span>
+        </div>
+        <h3>Automated S3 Backup & Restore</h3>
+        <p>
+          Scheduled S3 backup and restore automation using AWS CLI,
+          Linux and cron on Amazon Linux.
+        </p>
+        <div class="project-tags">
+          <span>AWS S3</span>
+          <span>AWS CLI</span>
+          <span>Linux</span>
+          <span>Bash</span>
+          <span>Cron</span>
+        </div>
+        <div class="project-actions">
+          <a class="project-link"
+             href="https://github.com/Lakshmi1031"
+             target="_blank" rel="noopener noreferrer">VIEW ON GITHUB →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section class="skills-section">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">Tools & technologies</div>
+        <h2>Technical Skills</h2>
+        <p class="section-description">
+          Technologies and tools I use across cloud and DevOps workflows.
+        </p>
+      </div>
+    </div>
+
+    <div class="skill-groups">
+
+      <div class="skill-group">
+        <h3>Cloud & Infrastructure</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonwebservices/FF9900" alt="AWS"><span>AWS</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/terraform/7B42BC" alt="Terraform"><span>Terraform</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux"><span>Linux</span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Containers & Orchestration</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"><span>Docker</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes"><span>Kubernetes</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="Helm"><span>Helm</span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>CI/CD & GitOps</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/jenkins/D24939" alt="Jenkins"><span>Jenkins</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"><span>GitHub</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/argo/EF7B4D" alt="Argo CD"><span>Argo CD</span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Monitoring & Observability</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/prometheus/E6522C" alt="Prometheus"><span>Prometheus</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="Grafana"><span>Grafana</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazoncloudwatch/FF4F8B" alt="CloudWatch"><span>CloudWatch</span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Operating Systems & Scripting</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git"><span>Git</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="Bash"><span>Bash</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python"><span>Python</span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>AWS Services</h3>
+        <div class="skill-items">
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonec2/FF9900" alt="EC2"><span>EC2</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazons3/569A31" alt="S3"><span>S3</span></div>
+          <div class="skill-item"><img src="https://cdn.simpleicons.org/amazonrds/527FFF" alt="RDS"><span>RDS</span></div>
+        </div>
+      </div>
 
     </div>
 
-  </header>
+    <p class="logo-note">
+      Tool logos are loaded from Simple Icons CDN and require an internet
+      connection. Tool names remain visible if an icon cannot load.
+    </p>
+  </section>
 
   <!-- Interactive Terminal -->
-
   <section class="terminal" aria-label="Interactive portfolio terminal">
-
     <div class="terminal-head">
-
       <div class="dots">
         <span class="dot red"></span>
         <span class="dot yellow"></span>
         <span class="dot green"></span>
       </div>
-
       <div class="terminal-title">lakshmi@portfolio: ~</div>
       <div class="terminal-title">bash</div>
-
     </div>
 
     <div class="terminal-body">
-
       <div class="welcome">
         Welcome to Lakshmi's DevOps Portfolio!<br>
         Type <span class="yellow-text">help</span> to explore available commands.
@@ -465,20 +806,13 @@ a:hover { color: var(--green); }
       <div id="output" class="output" aria-live="polite"></div>
 
       <form class="command-line" id="commandForm">
-
         <label for="command">lakshmi@portfolio:~$</label>
-
-        <input
-          id="command"
-          type="text"
-          placeholder="Type a command..."
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Enter a portfolio command"
-        >
-
+        <input id="command" type="text"
+               placeholder="Type a command..."
+               autocomplete="off"
+               spellcheck="false"
+               aria-label="Enter a portfolio command">
         <button class="run-button" type="submit">RUN ↵</button>
-
       </form>
 
       <div class="shortcuts">
@@ -491,29 +825,23 @@ a:hover { color: var(--green); }
         <button type="button" data-command="resume">resume</button>
         <button type="button" data-command="github">github</button>
       </div>
-
     </div>
   </section>
 
-  <!-- Information Cards -->
-
+  <!-- Professional Highlights -->
   <section class="info-grid">
-
     <article class="info-card">
       <h3>01 / CLOUD</h3>
-      <p>AWS infrastructure, cloud networking, IAM, storage and container orchestration.</p>
+      <p>AWS infrastructure, cloud networking, IAM, storage and Kubernetes-based workloads.</p>
     </article>
-
     <article class="info-card">
       <h3>02 / AUTOMATION</h3>
-      <p>CI/CD pipelines, infrastructure as code, GitOps and deployment automation.</p>
+      <p>CI/CD pipelines, Terraform infrastructure as code, GitOps and deployment automation.</p>
     </article>
-
     <article class="info-card">
-      <h3>03 / MONITORING</h3>
-      <p>Observability, metrics, dashboards, logs and infrastructure monitoring.</p>
+      <h3>03 / OBSERVABILITY</h3>
+      <p>Metrics, dashboards, logs and infrastructure monitoring with Prometheus and Grafana.</p>
     </article>
-
   </section>
 
   <footer class="footer">
@@ -522,188 +850,3 @@ a:hover { color: var(--green); }
   </footer>
 
 </main>
-
-<script>
-
-const output = document.getElementById("output");
-const input = document.getElementById("command");
-const form = document.getElementById("commandForm");
-
-const responses = {
-
-  help: `
-    <div class="line green-text">Available commands:</div>
-    <div class="line"><span class="cyan">about</span> - About me and professional profile</div>
-    <div class="line"><span class="cyan">skills</span> - Technical skills and tools</div>
-    <div class="line"><span class="cyan">projects</span> - Cloud and DevOps projects</div>
-    <div class="line"><span class="cyan">experience</span> - Professional experience</div>
-    <div class="line"><span class="cyan">contact</span> - Contact and social profiles</div>
-    <div class="line"><span class="cyan">resume</span> - Download my professional resume</div>
-    <div class="line"><span class="cyan">github</span> - Open my GitHub profile</div>
-    <div class="line"><span class="cyan">clear</span> - Clear terminal output</div>
-  `,
-
-  about: `
-    <div class="line green-text">[ ABOUT ME ]</div>
-    <div class="line">Hello! I'm Lakshmi Yadav, a DevOps and AWS Cloud Engineer.</div>
-    <div class="line">I have a technical support background and hands-on experience</div>
-    <div class="line">developing cloud, containerization and automation skills.</div>
-    <div class="line">I enjoy building scalable infrastructure, CI/CD workflows,</div>
-    <div class="line">and reliable deployment solutions.</div>
-    <div class="line muted">Location: Pune, India</div>
-  `,
-
-  skills: `
-    <div class="line green-text">[ TECHNICAL SKILLS ]</div>
-    <div class="line"><span class="cyan">AWS:</span> EC2, S3, IAM, VPC, EKS, RDS, Lambda, CloudWatch</div>
-    <div class="line"><span class="cyan">DevOps:</span> Docker, Kubernetes, Terraform, GitHub Actions</div>
-    <div class="line"><span class="cyan">GitOps:</span> Helm, Argo CD, Git, GitHub</div>
-    <div class="line"><span class="cyan">Monitoring:</span> Prometheus, Grafana, CloudWatch</div>
-    <div class="line"><span class="cyan">OS & Scripting:</span> Linux, Bash, Shell Scripting</div>
-  `,
-
-  projects: `
-    <div class="line green-text">[ FEATURED PROJECTS ]</div>
-    <div class="line yellow-text">01. Production-Grade AWS EKS Platform</div>
-    <div class="line">Secure CI/CD, Terraform, EKS, Helm, GitOps with Argo CD,</div>
-    <div class="line">monitoring with Prometheus and Grafana.</div>
-    <div class="line yellow-text">02. AWS Three-Tier Application</div>
-    <div class="line">A web application architecture with frontend, application</div>
-    <div class="line">and database tiers using AWS services.</div>
-    <div class="line yellow-text">03. Automated S3 Backup & Restore</div>
-    <div class="line">Scheduled S3 backup and restore automation using AWS CLI,</div>
-    <div class="line">Linux and cron on Amazon Linux.</div>
-    <div class="line muted">More project details available on GitHub.</div>
-    <div class="line"><a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">Open GitHub →</a></div>
-  `,
-
-  experience: `
-    <div class="line green-text">[ PROFESSIONAL EXPERIENCE ]</div>
-    <div class="line yellow-text">Sony India Pvt. Ltd. | Network Support</div>
-    <div class="line">3.7 years of technical and network support experience,</div>
-    <div class="line">including troubleshooting and application support.</div>
-    <div class="line yellow-text">CoreXtech Pvt. Ltd. | DevOps Engineer Intern</div>
-    <div class="line">Hands-on learning and work with Linux, Docker, Git and GitHub.</div>
-    <div class="line yellow-text">ExLearn Technologies | DevOps Engineer</div>
-    <div class="line">Cloud infrastructure, CI/CD, containers, Terraform,</div>
-    <div class="line">Kubernetes and monitoring technologies.</div>
-    <div class="line muted">Explore my LinkedIn for more professional details.</div>
-    <div class="line"><a href="https://linkedin.com/in/lakshmi-yadav" target="_blank" rel="noopener noreferrer">Open LinkedIn →</a></div>
-  `,
-
-  contact: `
-    <div class="line green-text">[ LET'S CONNECT ]</div>
-    <div class="line">Phone: <a href="tel:+918586820734">+91 8586820734</a></div>
-    <div class="line">Email: <a href="mailto:lakshmiyadav1010@gmail.com">lakshmiyadav1010@gmail.com</a></div>
-    <div class="line">GitHub: <a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">github.com/Lakshmi1031</a></div>
-    <div class="line">LinkedIn: <a href="https://linkedin.com/in/lakshmi-yadav" target="_blank" rel="noopener noreferrer">linkedin.com/in/lakshmi-yadav</a></div>
-    <div class="line">Website: <a href="https://lakshmiyadav.online" target="_blank" rel="noopener noreferrer">lakshmiyadav.online</a></div>
-    <div class="line">Resume: <a href="Lakshmi_Yadav_DevOps_Resume.pdf" download>Download PDF →</a></div>
-  `,
-
-  resume: `
-    <div class="line green-text">[ DOWNLOAD MY RESUME ]</div>
-    <div class="line">Download my latest DevOps Engineer resume:</div>
-    <div class="line">
-      <a href="Lakshmi_Yadav_DevOps_Resume.pdf" download>
-        Download Lakshmi_Yadav_DevOps_Resume.pdf →
-      </a>
-    </div>
-  `,
-
-  github: `
-    <div class="line green-text">[ GITHUB PROFILE ]</div>
-    <div class="line">Explore my repositories and cloud projects.</div>
-    <div class="line">
-      <a href="https://github.com/Lakshmi1031" target="_blank" rel="noopener noreferrer">
-        Open GitHub Profile →
-      </a>
-    </div>
-  `
-};
-
-function addLine(html) {
-  const line = document.createElement("div");
-  line.className = "line";
-  line.innerHTML = html;
-  output.appendChild(line);
-}
-
-function runCommand(rawCommand) {
-
-  const command = rawCommand.trim().toLowerCase();
-
-  if (!command) return;
-
-  addLine(
-    `<span class="prompt">lakshmi@portfolio:~$</span> ${
-      escapeHTML(rawCommand.trim())
-    }`
-  );
-
-  if (command === "clear") {
-    output.innerHTML = "";
-    return;
-  }
-
-  if (responses[command]) {
-
-    const result = document.createElement("div");
-    result.innerHTML = responses[command];
-    output.appendChild(result);
-
-  } else {
-
-    addLine(
-      `<span class="red-text">Command not found:</span> ${
-        escapeHTML(command)
-      }. Type <span class="yellow-text">help</span> to see available commands.`
-    );
-
-  }
-
-  output.scrollTop = output.scrollHeight;
-}
-
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-form.addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  runCommand(input.value);
-
-  input.value = "";
-  input.focus();
-
-});
-
-document.querySelectorAll("[data-command]").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    runCommand(button.dataset.command);
-    input.focus();
-
-  });
-
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// Show help menu when the page opens.
-runCommand("help");
-
-</script>
-
-</body>
-</html>
