@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,12 +18,7 @@
 
     <style>
 
-        /* ==================================
-           GLOBAL SETTINGS
-        ================================== */
-
         :root {
-
             --bg: #080d18;
             --panel: #101827;
             --panel2: #0b1321;
@@ -34,27 +30,20 @@
             --yellow: #f5cf75;
             --red: #ff7777;
             --purple: #b69aff;
-
         }
 
         * {
-
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-
         }
 
         html {
-
             scroll-behavior: smooth;
-
         }
 
         body {
-
             min-height: 100vh;
-
             background:
                 radial-gradient(
                     ellipse at 50% -20%,
@@ -62,1339 +51,803 @@
                     transparent 55%
                 ),
                 var(--bg);
-
             background-attachment: fixed;
-
             color: var(--text);
-
-            font-family:
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
+            font-family: "Segoe UI", Arial, sans-serif;
             padding: 28px 18px;
-
         }
 
         .page {
-
             width: min(1100px, 100%);
             margin: auto;
-
         }
 
         a {
-
             text-decoration: none;
             color: var(--cyan);
-
         }
 
         button {
-
             cursor: pointer;
             font-family: inherit;
-
         }
 
         img {
-
             max-width: 100%;
-
         }
 
         [hidden] {
-
             display: none !important;
-
         }
 
         button:focus-visible,
         a:focus-visible,
         input:focus-visible {
-
             outline: 2px solid var(--cyan);
             outline-offset: 4px;
-
         }
 
-        /* ==================================
-           TOP HEADER
-        ================================== */
+        /* TOP HEADER */
 
         .topbar {
-
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
-
             gap: 15px;
-
             margin-bottom: 40px;
-
-        }
-
-        .brand {
-
-            color: var(--green);
-
-            font-family: Consolas, monospace;
-
-            font-size: 22px;
-            font-weight: bold;
-
-            letter-spacing: 1px;
-
         }
 
         .availability {
-
             display: flex;
             align-items: center;
-
             gap: 10px;
-
             color: var(--green);
-
             background: #102b26;
-
             border: 1px solid #245847;
-
             padding: 10px 16px;
-
             border-radius: 30px;
-
             font-size: 12px;
             font-weight: bold;
-
         }
 
         .status-dot {
-
             width: 9px;
             height: 9px;
-
             background: var(--green);
-
             border-radius: 50%;
-
             box-shadow: 0 0 12px var(--green);
-
         }
 
-        /* ==================================
-           PROFILE SECTION
-        ================================== */
+        /* PROFILE SECTION */
 
         .hero {
-
             text-align: center;
-
             padding: 15px 0 50px;
-
         }
 
         .avatar {
-
             width: 185px;
             height: 185px;
-
             margin: 0 auto 25px;
-
             padding: 5px;
-
             background: linear-gradient(
                 135deg,
                 var(--green),
                 var(--cyan),
                 var(--purple)
             );
-
             border-radius: 50%;
-
             overflow: hidden;
-
-            box-shadow:
-                0 0 40px rgba(66, 232, 154, 0.18);
-
+            box-shadow: 0 0 40px rgba(66, 232, 154, 0.18);
         }
 
         .avatar img {
-
             width: 100%;
             height: 100%;
-
             display: block;
-
             object-fit: cover;
             object-position: center top;
-
             border-radius: 50%;
-
             background: var(--panel);
-
         }
 
         .photo-fallback {
-
             width: 100%;
             height: 100%;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 50%;
-
             background: var(--panel);
-
             color: var(--green);
-
             font-size: 48px;
             font-weight: bold;
-
         }
 
         .hero h1 {
-
             font-size: clamp(36px, 6vw, 65px);
-
             line-height: 1.2;
-
             margin-bottom: 15px;
-
             letter-spacing: -1px;
-
         }
 
         .hero h1 span {
-
             color: var(--green);
-
         }
 
         .role {
-
             color: var(--cyan);
-
             font-size: clamp(19px, 3vw, 26px);
-
             font-weight: 600;
-
             margin-bottom: 18px;
-
         }
 
         .description {
-
             max-width: 780px;
-
             margin: 0 auto 25px;
-
             color: var(--muted);
-
             font-size: 18px;
-
             line-height: 1.8;
-
         }
 
         .tags {
-
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-
             gap: 10px;
-
             margin: 25px 0;
-
         }
 
         .tag {
-
             background: #102333;
-
             border: 1px solid #294a63;
-
             color: var(--cyan);
-
             padding: 8px 14px;
-
             border-radius: 8px;
-
             font-family: Consolas, monospace;
-
             font-size: 13px;
-
             font-weight: bold;
-
         }
 
-        /* ==================================
-           ACTION BUTTONS
-        ================================== */
+        /* ACTION BUTTONS */
 
         .hero-actions {
-
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-
             gap: 15px;
-
             margin-top: 30px;
-
         }
 
         .action-btn {
-
             display: inline-flex;
             justify-content: center;
             align-items: center;
-
             gap: 8px;
-
             padding: 15px 23px;
-
             border-radius: 10px;
-
             background: var(--panel);
-
             border: 1px solid var(--border);
-
             color: var(--text);
-
             font-size: 14px;
             font-weight: 700;
-
             transition: 0.3s;
-
         }
 
         .action-btn:hover {
-
             transform: translateY(-4px);
-
             border-color: var(--green);
-
             color: var(--green);
-
-            box-shadow:
-                0 8px 24px rgba(66, 232, 154, 0.12);
-
+            box-shadow: 0 8px 24px rgba(66, 232, 154, 0.12);
         }
 
         .resume-btn {
-
             background: var(--green);
-
             color: #071b15;
-
             border-color: var(--green);
-
         }
 
         .resume-btn:hover {
-
             background: #72f5b6;
-
             color: #071b15;
-
         }
 
-        /* ==================================
-           CONTACT DETAILS
-        ================================== */
+        /* CONTACT DETAILS */
 
         .contact-details {
-
             max-width: 600px;
-
             margin: 25px auto 0;
-
             padding: 25px;
-
             background: var(--panel);
-
             border: 1px solid #295846;
-
             border-radius: 16px;
-
             line-height: 2;
-
         }
 
         .contact-details h3 {
-
             color: var(--green);
-
             margin-bottom: 12px;
-
         }
 
         .contact-details p {
-
             font-size: 17px;
-
             color: var(--muted);
-
             overflow-wrap: anywhere;
-
         }
 
         .contact-details a {
-
             color: var(--cyan);
-
             font-weight: 600;
-
         }
 
         .contact-details a:hover {
-
             text-decoration: underline;
-
         }
 
         .contact-actions {
-
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-
             gap: 12px;
-
             margin-top: 18px;
-
         }
 
         .contact-actions .action-btn {
-
             font-size: 13px;
-
             padding: 10px 18px;
-
         }
 
         #copyMessage {
-
             color: var(--green);
-
             font-size: 14px;
-
             margin-top: 10px;
-
         }
 
-        /* ==================================
-           INTERACTIVE BASH TERMINAL
-        ================================== */
+        /* INTERACTIVE TERMINAL */
 
         .terminal {
-
             background: var(--panel2);
-
             border: 1px solid var(--border);
-
             border-radius: 18px;
-
             overflow: hidden;
-
             margin-bottom: 55px;
-
-            font-family:
-                Consolas,
-                "Courier New",
-                monospace;
-
-            box-shadow:
-                0 20px 50px rgba(0, 0, 0, 0.25);
-
+            font-family: Consolas, "Courier New", monospace;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
         }
 
         .terminal-head {
-
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             gap: 10px;
-
             padding: 16px 22px;
-
             background: #182335;
-
             border-bottom: 1px solid var(--border);
-
         }
 
         .dots {
-
             display: flex;
             gap: 8px;
-
         }
 
         .dot {
-
             width: 12px;
             height: 12px;
-
             border-radius: 50%;
-
         }
 
         .red {
-
             background: #ff5f57;
-
         }
 
         .yellow {
-
             background: #febc2e;
-
         }
 
         .green {
-
             background: #28c840;
-
         }
 
         .terminal-title {
-
             font-size: 14px;
-
             color: var(--muted);
-
         }
 
         .terminal-body {
-
             padding: 25px;
-
             font-size: 15px;
-
             line-height: 1.8;
-
             overflow-anchor: none;
-
         }
 
         .welcome {
-
             color: var(--text);
-
             margin-bottom: 15px;
-
         }
 
         .command-line {
-
             display: flex;
             align-items: center;
-
             gap: 12px;
-
             padding-top: 18px;
-
             border-top: 1px solid var(--border);
-
         }
 
         .command-line label {
-
             color: var(--green);
-
             white-space: nowrap;
-
         }
 
         .command-line input {
-
             flex: 1;
-
             min-width: 0;
-
             padding: 12px;
-
             color: white;
-
             background: transparent;
-
             border: none;
-
             font-family: inherit;
-
             font-size: 16px;
-
             caret-color: var(--green);
-
         }
 
         .command-line input::placeholder {
-
             color: #8395ad;
-
         }
 
         .run-button {
-
             background: var(--green);
-
             color: #071b15;
-
             padding: 11px 20px;
-
             border: none;
-
             border-radius: 8px;
-
             font-size: 14px;
-
             font-weight: bold;
-
             transition: 0.3s;
-
         }
 
         .run-button:hover {
-
             background: #80fac0;
-
         }
 
         .output {
-
             max-height: 420px;
-
             overflow-y: auto;
-
             overflow-wrap: anywhere;
-
             margin-top: 18px;
-
             padding: 18px;
-
             background: #080f1b;
-
             border: 1px solid var(--border);
-
             border-radius: 12px;
-
             font-size: 15px;
-
             line-height: 1.9;
-
             scroll-behavior: auto;
-
             overflow-anchor: none;
-
         }
 
         .output:empty {
-
             display: none;
-
         }
 
         .output a {
-
             color: var(--cyan);
-
             text-decoration: underline;
-
             text-underline-offset: 4px;
-
         }
 
         .line {
-
             margin: 5px 0;
-
         }
 
         .prompt {
-
             color: var(--green);
-
             margin-bottom: 12px;
-
         }
 
         .cyan {
-
             color: var(--cyan);
-
         }
 
         .yellow-text {
-
             color: var(--yellow);
-
         }
 
         .green-text {
-
             color: var(--green);
-
             font-weight: bold;
-
         }
 
         .red-text {
-
             color: var(--red);
-
         }
 
         .command-option {
-
             background: transparent;
-
             color: var(--cyan);
-
             border: none;
-
             padding: 3px 0;
-
             font-size: 15px;
-
             font-weight: bold;
-
             text-decoration: underline;
-
             text-underline-offset: 3px;
-
         }
 
         .command-option:hover {
-
             color: var(--green);
-
         }
 
-        /* ==================================
-           COMMON SECTION STYLING
-        ================================== */
+        /* COMMON SECTION STYLING */
 
         .portfolio-section {
-
             margin-bottom: 60px;
-
             scroll-margin-top: 25px;
-
         }
 
         .section-label {
-
             color: var(--green);
-
             font-family: Consolas, monospace;
-
             font-size: 14px;
-
             letter-spacing: 2px;
-
             margin-bottom: 12px;
-
         }
 
         .section-title {
-
             color: var(--text);
-
             font-size: clamp(28px, 4vw, 40px);
-
             margin-bottom: 25px;
-
         }
 
-        /* ==================================
-           PROJECT TILE
-        ================================== */
+        /* PROJECT TILE */
 
         .project-grid {
-
             display: grid;
-
             grid-template-columns: 1fr;
-
             gap: 22px;
-
         }
 
         .project-card {
-
             display: block;
-
             padding: 32px;
-
             background: linear-gradient(
                 135deg,
                 #11263a,
                 #101827
             );
-
             border: 1px solid #294762;
-
             border-radius: 20px;
-
             color: var(--text);
-
             transition: 0.3s;
-
         }
 
         .project-card:hover {
-
             transform: translateY(-5px);
-
             border-color: var(--green);
-
-            box-shadow:
-                0 15px 35px rgba(66, 232, 154, 0.12);
-
+            box-shadow: 0 15px 35px rgba(66, 232, 154, 0.12);
         }
 
         .project-icon {
-
             width: 65px;
             height: 65px;
-
             padding: 10px;
-
             background: #ffffff;
-
             border-radius: 15px;
-
             margin-bottom: 18px;
-
             object-fit: contain;
-
         }
 
         .project-card h3 {
-
             color: var(--cyan);
-
             font-size: 28px;
-
             line-height: 1.4;
-
             margin-bottom: 18px;
-
         }
 
         .project-card p {
-
             color: #bdcbdd;
-
             font-size: 17px;
-
             line-height: 1.8;
-
             margin-bottom: 15px;
-
         }
 
         .project-tags {
-
             display: flex;
             flex-wrap: wrap;
-
             gap: 10px;
-
             margin: 25px 0;
-
         }
 
         .project-tags span {
-
             background: #1a3547;
-
             border: 1px solid #2a536a;
-
             color: #90ddff;
-
             border-radius: 8px;
-
             padding: 8px 12px;
-
             font-size: 13px;
-
             font-weight: 600;
-
         }
 
         .project-link {
-
             display: inline-block;
-
             padding: 13px 20px;
-
             background: var(--green);
-
             color: #071b15;
-
             border-radius: 9px;
-
             font-size: 14px;
-
             font-weight: bold;
-
         }
 
-        /* ==================================
-           TECHNOLOGY AND SKILLS CARDS
-        ================================== */
+        /* TECHNICAL SKILLS */
 
         .skills-grid {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(auto-fit, minmax(150px, 1fr));
-
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 18px;
-
         }
 
         .skill-card {
-
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-
             gap: 15px;
-
             padding: 25px 12px;
-
             min-height: 155px;
-
             background: var(--panel);
-
             border: 1px solid var(--border);
-
             border-radius: 16px;
-
             transition: 0.3s;
-
             text-align: center;
-
         }
 
         .skill-card:hover {
-
             transform: translateY(-6px);
-
             border-color: var(--accent);
-
-            box-shadow:
-                0 10px 25px rgba(0, 0, 0, 0.25);
-
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
 
         .skill-card:nth-child(6n+1) {
-
             --accent: #ff9900;
-
         }
 
         .skill-card:nth-child(6n+2) {
-
             --accent: #a78bfa;
-
         }
 
         .skill-card:nth-child(6n+3) {
-
             --accent: #2496ed;
-
         }
 
         .skill-card:nth-child(6n+4) {
-
             --accent: #42e89a;
-
         }
 
         .skill-card:nth-child(6n+5) {
-
             --accent: #f472b6;
-
         }
 
         .skill-card:nth-child(6n+6) {
-
             --accent: #f5cf75;
-
         }
 
         .skill-logo {
-
             width: 65px;
             height: 65px;
-
             background: white;
-
             border-radius: 15px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             padding: 10px;
-
             transition: 0.3s;
-
         }
 
         .skill-logo img {
-
             width: 100%;
             height: 100%;
-
             object-fit: contain;
-
         }
 
         .skill-card:hover .skill-logo {
-
             transform: scale(1.08);
-
         }
 
         .skill-card h3 {
-
             font-size: 16px;
-
             font-weight: 600;
-
             color: var(--text);
-
         }
 
         .logo-fallback {
-
             color: #142337;
-
             font-size: 14px;
-
             font-weight: bold;
-
         }
 
-        /* ==================================
-           AWS SERVICES
-        ================================== */
+        /* AWS SERVICES */
 
         .aws-services {
-
             margin-top: 25px;
-
             padding: 25px;
-
             background: var(--panel);
-
             border: 1px solid var(--border);
-
             border-radius: 16px;
-
         }
 
         .aws-services h3 {
-
             color: var(--yellow);
-
             margin-bottom: 18px;
-
         }
 
         .service-list {
-
             display: flex;
             flex-wrap: wrap;
-
             gap: 12px;
-
         }
 
         .service-list span {
-
             color: #ffcf8b;
-
             background: #302718;
-
             border: 1px solid #604821;
-
             padding: 9px 15px;
-
             border-radius: 8px;
-
             font-size: 14px;
-
         }
 
-        /* ==================================
-           EXPERIENCE SECTION
-        ================================== */
+        /* EXPERIENCE SECTION */
 
         .experience-card {
-
             background: var(--panel);
-
             border: 1px solid var(--border);
-
             border-left: 5px solid var(--green);
-
             border-radius: 18px;
-
             padding: 32px;
-
         }
 
         .experience-years {
-
             color: var(--green);
-
             font-size: 42px;
-
             font-weight: bold;
-
             margin-bottom: 12px;
-
         }
 
         .experience-card h3 {
-
             color: var(--cyan);
-
             font-size: 22px;
-
             margin-bottom: 15px;
-
         }
 
         .experience-card p {
-
             color: #bdcbdd;
-
             line-height: 1.8;
-
             font-size: 17px;
-
             margin-bottom: 15px;
-
         }
 
-        /* ==================================
-           PROFESSIONAL HIGHLIGHTS
-        ================================== */
+        /* PROFESSIONAL HIGHLIGHTS */
 
         .info-grid {
-
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-
             margin-bottom: 45px;
-
         }
 
         .info-card {
-
             background: var(--panel);
-
             border: 1px solid var(--border);
-
             border-radius: 16px;
-
             padding: 25px;
-
             transition: 0.3s;
-
         }
 
         .info-card:hover {
-
             transform: translateY(-5px);
-
             border-color: var(--cyan);
-
         }
 
         .info-card h3 {
-
             color: var(--green);
-
             font-size: 17px;
-
             margin-bottom: 15px;
-
         }
 
         .info-card p {
-
             color: var(--muted);
-
             font-size: 16px;
-
             line-height: 1.7;
-
         }
 
-        /* ==================================
-           FOOTER
-        ================================== */
+        /* FOOTER */
 
         .footer {
-
             text-align: center;
-
             color: var(--muted);
-
             font-size: 14px;
-
             line-height: 2;
-
             padding: 25px 0;
-
             border-top: 1px solid var(--border);
-
         }
 
-        /* ==================================
-           MOBILE RESPONSIVE DESIGN
-        ================================== */
+        /* MOBILE RESPONSIVE DESIGN */
 
         @media (max-width: 768px) {
 
             .info-grid {
-
                 grid-template-columns: 1fr;
-
             }
 
             .topbar {
-
                 flex-wrap: wrap;
-
                 justify-content: center;
-
             }
 
             .avatar {
-
                 width: 150px;
                 height: 150px;
-
             }
 
             .hero-actions {
-
                 flex-direction: column;
-
                 align-items: stretch;
-
             }
 
             .command-line {
-
                 flex-wrap: wrap;
-
             }
 
             .command-line label {
-
                 width: 100%;
-
             }
 
             .terminal-body {
-
                 padding: 16px;
-
             }
 
             .skills-grid {
-
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
-
             }
 
             .skill-card {
-
                 padding: 18px 8px;
-
                 min-height: 135px;
-
             }
 
             .skill-card h3 {
-
                 font-size: 14px;
-
             }
 
             .project-card,
             .experience-card {
-
                 padding: 22px;
-
             }
 
             .project-card h3 {
-
                 font-size: 23px;
-
             }
 
             .terminal-title {
-
                 font-size: 12px;
-
             }
 
             .terminal-head {
-
                 padding: 14px;
-
             }
 
             .description {
-
                 font-size: 16px;
-
             }
 
             .output {
-
                 font-size: 14px;
-
                 padding: 12px;
-
             }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
 
             * {
-
                 transition: none !important;
-
                 scroll-behavior: auto !important;
-
             }
 
         }
@@ -1407,17 +860,9 @@
 
     <main class="page">
 
-        <!-- ==================================
-             WEBSITE HEADER
-        ================================== -->
+        <!-- WEBSITE HEADER: BRAND REMOVED -->
 
         <div class="topbar">
-
-            <div class="brand">
-
-                &lt; LAKSHMI.DEV /&gt;
-
-            </div>
 
             <div class="availability">
 
@@ -1429,13 +874,9 @@
 
         </div>
 
-        <!-- ==================================
-             PROFILE SECTION
-        ================================== -->
+        <!-- PROFILE SECTION -->
 
         <header class="hero" id="about">
-
-            <!-- PASSPORT SIZE PHOTO -->
 
             <div class="avatar">
 
@@ -1450,93 +891,63 @@
                 <div id="photoFallback"
                      class="photo-fallback"
                      hidden>
-
                     LY
-
                 </div>
 
             </div>
 
             <h1>
-
                 Hi, I'm <span>Lakshmi Yadav</span>
-
             </h1>
 
             <p class="role">
-
                 Cloud and DevOps Engineer
-
             </p>
 
             <p class="description">
-
                 Building scalable, secure and highly
                 available cloud infrastructure using
                 AWS, Terraform, Docker and Kubernetes.
                 Automating application deployments through
                 CI/CD pipelines and GitOps workflows.
-
             </p>
 
             <div class="tags">
 
                 <span class="tag">AWS CLOUD</span>
-
                 <span class="tag">DEVOPS</span>
-
                 <span class="tag">TERRAFORM</span>
-
                 <span class="tag">DOCKER</span>
-
                 <span class="tag">KUBERNETES</span>
-
                 <span class="tag">CI/CD</span>
-
                 <span class="tag">GITOPS</span>
 
             </div>
 
-            <!-- ACTION BUTTONS -->
-
             <div class="hero-actions">
-
-                <!-- DOWNLOAD RESUME -->
 
                 <a href="./Lakshmi_Yadav_DevOps_Resume.pdf"
                    class="action-btn resume-btn"
                    download>
-
                     DOWNLOAD RESUME
-
                 </a>
-
-                <!-- CONTACT ME -->
 
                 <button type="button"
                         class="action-btn"
                         id="contactButton"
                         aria-expanded="false"
                         aria-controls="contactDetails">
-
                     CONTACT ME
-
                 </button>
-
-                <!-- GITHUB PROFILE -->
 
                 <a href="https://github.com/Lakshmi1031"
                    class="action-btn"
                    target="_blank"
                    rel="noopener noreferrer">
-
                     GITHUB PROFILE
-
                 </a>
 
             </div>
-
-            <!-- CONTACT DETAILS HIDDEN BY DEFAULT -->
 
             <div id="contactDetails"
                  class="contact-details"
@@ -1545,34 +956,22 @@
                 <h3>Get in Touch</h3>
 
                 <p>
-
                     Phone:
-
                     <a href="tel:+918586820734">
-
                         +91 8586820734
-
                     </a>
-
                 </p>
 
                 <p>
-
                     Email:
-
                     <a href="mailto:lakshmiyadav1010@gmail.com"
                        id="emailAddress">
-
                         lakshmiyadav1010@gmail.com
-
                     </a>
-
                 </p>
 
                 <p>
-
                     Location: Pune, Maharashtra, India
-
                 </p>
 
                 <div class="contact-actions">
@@ -1581,32 +980,24 @@
                        class="action-btn"
                        target="_blank"
                        rel="noopener noreferrer">
-
                         OPEN GMAIL
-
                     </a>
 
                     <button type="button"
                             class="action-btn"
                             id="copyButton">
-
                         COPY EMAIL
-
                     </button>
 
                 </div>
 
-                <div id="copyMessage"
-                     role="status">
-                </div>
+                <div id="copyMessage" role="status"></div>
 
             </div>
 
         </header>
 
-        <!-- ==================================
-             INTERACTIVE BASH TERMINAL
-        ================================== -->
+        <!-- INTERACTIVE BASH TERMINAL -->
 
         <section class="terminal"
                  aria-label="Interactive portfolio terminal">
@@ -1614,55 +1005,34 @@
             <div class="terminal-head">
 
                 <div class="dots">
-
                     <span class="dot red"></span>
-
                     <span class="dot yellow"></span>
-
                     <span class="dot green"></span>
-
                 </div>
 
                 <div class="terminal-title">
-
                     lakshmi@portfolio: ~
-
                 </div>
 
                 <div class="terminal-title">
-
                     bash
-
                 </div>
 
             </div>
 
             <div class="terminal-body">
 
-                <!-- ONLY INSTRUCTIONS ON PAGE LOAD -->
-
                 <div class="welcome">
-
                     Type
-
                     <strong class="yellow-text">help</strong>
-
                     and press Enter to explore all
                     available commands.
-
                 </div>
-
-                <!--
-                    NO FORM SUBMISSION
-                    PREVENTS AUTOMATIC PAGE REFRESH
-                -->
 
                 <div class="command-line">
 
                     <label for="command">
-
                         lakshmi@portfolio:~$
-
                     </label>
 
                     <input
@@ -1679,14 +1049,10 @@
                     <button type="button"
                             class="run-button"
                             id="runButton">
-
                         RUN ↵
-
                     </button>
 
                 </div>
-
-                <!-- TERMINAL RESULTS -->
 
                 <div id="output"
                      class="output"
@@ -1696,23 +1062,17 @@
 
         </section>
 
-        <!-- ==================================
-             FEATURED PROJECT
-        ================================== -->
+        <!-- FEATURED PROJECT -->
 
         <section class="portfolio-section"
                  id="projects">
 
             <p class="section-label">
-
                 WHAT I HAVE BUILT
-
             </p>
 
             <h2 class="section-title">
-
                 Featured Project
-
             </h2>
 
             <div class="project-grid">
@@ -1729,58 +1089,46 @@
                     >
 
                     <h3>
-
                         Production-Grade AWS EKS Platform
-
                     </h3>
 
                     <p>
-
                         Designed and deployed a highly
                         available and scalable Kubernetes
                         platform on Amazon EKS across
                         multiple Availability Zones using
                         Terraform as Infrastructure as Code.
-
                     </p>
 
                     <p>
-
                         Implemented secure CI/CD pipelines
                         using GitHub Actions with AWS OIDC
                         authentication. Containerized
                         applications using Docker and
                         managed container images in
                         Amazon ECR.
-
                     </p>
 
                     <p>
-
                         Implemented GitOps-based deployments
                         using Argo CD and Helm for automated
                         Kubernetes application deployment,
                         configuration management and
                         synchronization.
-
                     </p>
 
                     <p>
-
                         Implemented security controls using
                         least-privilege IAM permissions,
                         secrets management, encryption and
                         vulnerability scanning.
-
                     </p>
 
                     <p>
-
                         Configured Prometheus and Grafana
                         for infrastructure monitoring,
                         application performance and
                         Kubernetes cluster health.
-
                     </p>
 
                     <div class="project-tags">
@@ -1802,9 +1150,7 @@
                     </div>
 
                     <span class="project-link">
-
                         VIEW PROJECT ON GITHUB
-
                     </span>
 
                 </a>
@@ -1813,32 +1159,22 @@
 
         </section>
 
-        <!-- ==================================
-             TECHNICAL SKILLS
-        ================================== -->
+        <!-- TECHNICAL SKILLS -->
 
         <section class="portfolio-section"
                  id="skills">
 
             <p class="section-label">
-
                 TOOLS AND TECHNOLOGIES
-
             </p>
 
             <h2 class="section-title">
-
                 Technical Skills
-
             </h2>
-
-            <!-- TECHNOLOGY CARDS GENERATED BY JAVASCRIPT -->
 
             <div class="skills-grid"
                  id="skillsGrid">
             </div>
-
-            <!-- AWS SERVICES -->
 
             <div class="aws-services">
 
@@ -1868,85 +1204,65 @@
 
         </section>
 
-        <!-- ==================================
-             WORK EXPERIENCE
-        ================================== -->
+        <!-- WORK EXPERIENCE -->
 
         <section class="portfolio-section"
                  id="experience">
 
             <p class="section-label">
-
                 PROFESSIONAL JOURNEY
-
             </p>
 
             <h2 class="section-title">
-
                 Work Experience
-
             </h2>
 
             <div class="experience-card">
 
                 <div class="experience-years">
-
                     3.7 Years
-
                 </div>
 
                 <h3>
-
                     Cloud and DevOps Engineering
-
                 </h3>
 
                 <p>
-
                     Cloud and DevOps Engineer with
                     3.7 years of experience in deploying,
                     managing and maintaining scalable,
                     secure and highly available cloud
                     infrastructure and applications.
-
                 </p>
 
                 <p>
-
                     Experienced in provisioning AWS
                     infrastructure using Terraform,
                     containerizing applications using
                     Docker and managing Kubernetes
                     workloads on Amazon EKS.
-
                 </p>
 
                 <p>
-
                     Hands-on experience implementing
                     automated CI/CD pipelines using
                     GitHub Actions and GitOps-based
                     deployments using Argo CD and Helm.
-
                 </p>
 
                 <p>
-
                     Experienced in infrastructure
                     monitoring, application observability,
                     incident management and troubleshooting
                     using Prometheus, Grafana and
                     AWS CloudWatch.
-
                 </p>
 
             </div>
 
         </section>
 
-        <!-- ==================================
-             PROFESSIONAL HIGHLIGHTS
-        ================================== -->
+        <!-- PROFESSIONAL HIGHLIGHTS -->
 
         <section class="info-grid">
 
@@ -1955,11 +1271,9 @@
                 <h3>CLOUD INFRASTRUCTURE</h3>
 
                 <p>
-
                     AWS infrastructure provisioning,
                     networking, IAM, storage and highly
                     available Kubernetes workloads.
-
                 </p>
 
             </article>
@@ -1969,11 +1283,9 @@
                 <h3>AUTOMATION</h3>
 
                 <p>
-
                     CI/CD pipelines, Infrastructure as Code,
                     Terraform, GitOps and automated
                     application deployments.
-
                 </p>
 
             </article>
@@ -1983,51 +1295,39 @@
                 <h3>OBSERVABILITY</h3>
 
                 <p>
-
                     Application monitoring, infrastructure
                     metrics, dashboards and logging using
                     Prometheus and Grafana.
-
                 </p>
 
             </article>
 
         </section>
 
-        <!-- ==================================
-             FOOTER
-        ================================== -->
+        <!-- FOOTER -->
 
         <footer class="footer">
 
             <p>
-
                 Lakshmi Yadav | Cloud and DevOps Engineer
-
             </p>
 
             <p>
-
                 © <span id="year"></span>
                 Lakshmi Yadav. All rights reserved.
-
             </p>
 
         </footer>
 
     </main>
 
-    <!-- ==================================
-         JAVASCRIPT START
-    ================================== -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
         "use strict";
 
-        // ==================================
         // PROFILE PHOTO
-        // ==================================
 
         const profilePhoto =
             document.getElementById("profilePhoto");
@@ -2038,7 +1338,6 @@
         function handlePhotoError() {
 
             profilePhoto.hidden = true;
-
             photoFallback.hidden = false;
 
         }
@@ -2052,15 +1351,11 @@
             profilePhoto.complete &&
             profilePhoto.naturalWidth === 0
         ) {
-
             handlePhotoError();
-
         }
 
 
-        // ==================================
         // CONTACT BUTTON
-        // ==================================
 
         const contactButton =
             document.getElementById("contactButton");
@@ -2101,9 +1396,7 @@
         );
 
 
-        // ==================================
         // COPY EMAIL ADDRESS
-        // ==================================
 
         const copyButton =
             document.getElementById("copyButton");
@@ -2155,9 +1448,7 @@
         );
 
 
-        // ==================================
         // TECHNOLOGY LOGOS
-        // ==================================
 
         const technologies = [
 
@@ -2307,9 +1598,7 @@
         });
 
 
-        // ==================================
         // INTERACTIVE TERMINAL
-        // ==================================
 
         const commandInput =
             document.getElementById("command");
@@ -2321,9 +1610,7 @@
             document.getElementById("output");
 
 
-        // ==================================
         // AVAILABLE COMMANDS
-        // ==================================
 
         const availableCommands = {
 
@@ -2346,9 +1633,7 @@
         };
 
 
-        // ==================================
         // DISPLAY TEXT INSIDE TERMINAL
-        // ==================================
 
         function addLine(text, className) {
 
@@ -2365,9 +1650,7 @@
         }
 
 
-        // ==================================
         // DISPLAY CLICKABLE LINKS
-        // ==================================
 
         function addLink(text, url, download) {
 
@@ -2402,9 +1685,7 @@
         }
 
 
-        // ==================================
         // HELP COMMAND
-        // ==================================
 
         function displayHelp() {
 
@@ -2463,9 +1744,7 @@
         }
 
 
-        // ==================================
         // EXECUTE TERMINAL COMMANDS
-        // ==================================
 
         function runCommand(rawCommand) {
 
@@ -2473,24 +1752,14 @@
                 rawCommand.trim().toLowerCase();
 
             if (command === "") {
-
                 return;
-
             }
-
-            // Clear previous result
 
             output.replaceChildren();
 
-            // Clear terminal
-
             if (command === "clear") {
-
                 return;
-
             }
-
-            // Display entered command
 
             addLine(
                 "lakshmi@portfolio:~$ " + command,
@@ -2499,16 +1768,11 @@
 
             switch (command) {
 
-                // HELP COMMAND
-
                 case "help":
 
                     displayHelp();
 
                     break;
-
-
-                // ABOUT COMMAND
 
                 case "about":
 
@@ -2517,17 +1781,13 @@
                         "green-text"
                     );
 
-                    addLine(
-                        "Name: Lakshmi Yadav"
-                    );
+                    addLine("Name: Lakshmi Yadav");
 
                     addLine(
                         "Role: Cloud and DevOps Engineer"
                     );
 
-                    addLine(
-                        "Experience: 3.7 Years"
-                    );
+                    addLine("Experience: 3.7 Years");
 
                     addLine(
                         "Location: Pune, Maharashtra, India"
@@ -2538,9 +1798,6 @@
                     );
 
                     break;
-
-
-                // SKILLS COMMAND
 
                 case "skills":
 
@@ -2588,9 +1845,6 @@
 
                     break;
 
-
-                // PROJECT COMMAND
-
                 case "project":
                 case "projects":
 
@@ -2636,9 +1890,6 @@
 
                     break;
 
-
-                // EXPERIENCE COMMAND
-
                 case "experience":
 
                     addLine(
@@ -2670,9 +1921,6 @@
 
                     break;
 
-
-                // CONTACT COMMAND
-
                 case "contact":
 
                     addLine(
@@ -2680,9 +1928,7 @@
                         "green-text"
                     );
 
-                    addLine(
-                        "Lakshmi Yadav"
-                    );
+                    addLine("Lakshmi Yadav");
 
                     addLink(
                         "Phone: +91 8586820734",
@@ -2710,9 +1956,6 @@
 
                     break;
 
-
-                // RESUME COMMAND
-
                 case "resume":
 
                     addLine(
@@ -2728,9 +1971,6 @@
 
                     break;
 
-
-                // GITHUB COMMAND
-
                 case "github":
 
                     addLine(
@@ -2744,9 +1984,6 @@
                     );
 
                     break;
-
-
-                // INVALID COMMAND
 
                 default:
 
@@ -2769,18 +2006,14 @@
         }
 
 
-        // ==================================
         // RUN COMMAND FROM INPUT
-        // ==================================
 
         function executeCommand() {
 
             const command = commandInput.value;
 
             if (!command.trim()) {
-
                 return;
-
             }
 
             runCommand(command);
@@ -2794,10 +2027,7 @@
         }
 
 
-        // ==================================
         // ENTER KEY EVENT
-        // NO PAGE REFRESH
-        // ==================================
 
         commandInput.addEventListener(
             "keydown",
@@ -2818,9 +2048,7 @@
         );
 
 
-        // ==================================
         // RUN BUTTON EVENT
-        // ==================================
 
         runButton.addEventListener(
             "click",
@@ -2834,15 +2062,11 @@
         );
 
 
-        // ==================================
         // AUTOMATIC COPYRIGHT YEAR
-        // ==================================
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-
-        // No automatic help command.
         // Terminal remains empty on page load.
 
     </script>
