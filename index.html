@@ -210,14 +210,6 @@
 
         /* ACTION BUTTONS */
 
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
         .action-btn {
             display: inline-flex;
             justify-content: center;
@@ -302,176 +294,30 @@
             margin-top: 10px;
         }
 
-        /* INTERACTIVE TERMINAL */
-
-        .terminal {
-            background: var(--panel2);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            overflow: hidden;
-            margin-bottom: 55px;
-            font-family: Consolas, "Courier New", monospace;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-        }
-
-        .terminal-head {
+        .portfolio-nav {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 10px;
-            padding: 16px 22px;
-            background: #182335;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: 36px;
         }
-
-        .dots {
-            display: flex;
-            gap: 8px;
+        .portfolio-nav .action-btn {
+            padding: 13px 18px;
+            text-align: center;
+            text-decoration: none;
         }
-
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
+        .portfolio-nav :focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
         }
-
-        .red {
-            background: #ff5f57;
-        }
-
-        .yellow {
-            background: #febc2e;
-        }
-
-        .green {
-            background: #28c840;
-        }
-
-        .terminal-title {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .terminal-body {
-            padding: 25px;
-            font-size: 15px;
-            line-height: 1.8;
-            overflow-anchor: none;
-        }
-
-        .welcome {
-            color: var(--text);
-            margin-bottom: 15px;
-        }
-
-        .command-line {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-        }
-
-        .command-line label {
-            color: var(--green);
-            white-space: nowrap;
-        }
-
-        .command-line input {
-            flex: 1;
-            min-width: 0;
-            padding: 12px;
-            color: white;
-            background: transparent;
-            border: none;
-            font-family: inherit;
-            font-size: 16px;
-            caret-color: var(--green);
-        }
-
-        .command-line input::placeholder {
-            color: #8395ad;
-        }
-
-        .run-button {
-            background: var(--green);
-            color: #071b15;
-            padding: 11px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .run-button:hover {
-            background: #80fac0;
-        }
-
-        .output {
-            max-height: 420px;
-            overflow-y: auto;
-            overflow-wrap: anywhere;
-            margin-top: 18px;
-            padding: 18px;
-            background: #080f1b;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            font-size: 15px;
-            line-height: 1.9;
-            scroll-behavior: auto;
-            overflow-anchor: none;
-        }
-
-        .output:empty {
-            display: none;
-        }
-
-        .output a {
-            color: var(--cyan);
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .line {
-            margin: 5px 0;
-        }
-
-        .prompt {
-            color: var(--green);
-            margin-bottom: 12px;
-        }
-
-        .cyan {
-            color: var(--cyan);
-        }
-
-        .yellow-text {
-            color: var(--yellow);
-        }
-
-        .green-text {
-            color: var(--green);
-            font-weight: bold;
-        }
-
-        .red-text {
-            color: var(--red);
-        }
-
-        .command-option {
-            background: transparent;
-            color: var(--cyan);
-            border: none;
-            padding: 3px 0;
-            font-size: 15px;
-            font-weight: bold;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .command-option:hover {
-            color: var(--green);
+        [id] { scroll-margin-top: 20px; }
+        @media (max-width: 640px) {
+            .portfolio-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .portfolio-nav .action-btn { padding: 13px 5px; }
+            .portfolio-nav .resume-btn { grid-column: 1 / -1; }
         }
 
         /* COMMON SECTION STYLING */
@@ -787,23 +633,6 @@
                 height: 150px;
             }
 
-            .hero-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .command-line {
-                flex-wrap: wrap;
-            }
-
-            .command-line label {
-                width: 100%;
-            }
-
-            .terminal-body {
-                padding: 16px;
-            }
-
             .skills-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
@@ -827,22 +656,10 @@
                 font-size: 23px;
             }
 
-            .terminal-title {
-                font-size: 12px;
-            }
-
-            .terminal-head {
-                padding: 14px;
-            }
-
             .description {
                 font-size: 16px;
             }
 
-            .output {
-                font-size: 14px;
-                padding: 12px;
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -875,6 +692,19 @@
             </div>
 
         </div>
+
+        <nav class="portfolio-nav" aria-label="Portfolio">
+            <a class="action-btn" href="#about">About</a>
+            <a class="action-btn" href="#skills">Skills</a>
+            <a class="action-btn" href="#projects">Project</a>
+            <a class="action-btn" href="#experience">Experience</a>
+            <button type="button" class="action-btn" id="contactButton"
+                    aria-expanded="false" aria-controls="contactDetails">Contact</button>
+            <a class="action-btn" href="https://github.com/Lakshmi1031"
+               target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="action-btn resume-btn" href="./Lakshmi_Yadav_DevOps_Resume.pdf"
+               download>Download Resume</a>
+        </nav>
 
         <!-- PROFILE SECTION -->
 
@@ -926,32 +756,7 @@
 
             </div>
 
-            <div class="hero-actions">
-
-                <a href="./Lakshmi_Yadav_DevOps_Resume.pdf"
-                   class="action-btn resume-btn"
-                   download>
-                    DOWNLOAD RESUME
-                </a>
-
-                <button type="button"
-                        class="action-btn"
-                        id="contactButton"
-                        aria-expanded="false"
-                        aria-controls="contactDetails">
-                    CONTACT ME
-                </button>
-
-                <a href="https://github.com/Lakshmi1031"
-                   class="action-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GITHUB PROFILE
-                </a>
-
-            </div>
-
-            <div id="contactDetails"
+            <div id="contactDetails" tabindex="-1"
                  class="contact-details"
                  hidden>
 
@@ -998,71 +803,6 @@
             </div>
 
         </header>
-
-        <!-- INTERACTIVE BASH TERMINAL -->
-
-        <section class="terminal"
-                 aria-label="Interactive portfolio terminal">
-
-            <div class="terminal-head">
-
-                <div class="dots">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                </div>
-
-                <div class="terminal-title">
-                    lakshmi@portfolio: ~
-                </div>
-
-                <div class="terminal-title">
-                    bash
-                </div>
-
-            </div>
-
-            <div class="terminal-body">
-
-                <div class="welcome">
-                    Type
-                    <strong class="yellow-text">help</strong>
-                    and press Enter to explore all
-                    available commands.
-                </div>
-
-                <div class="command-line">
-
-                    <label for="command">
-                        lakshmi@portfolio:~$
-                    </label>
-
-                    <input
-                        type="text"
-                        id="command"
-                        placeholder="Type here..."
-                        autocomplete="off"
-                        autocapitalize="off"
-                        spellcheck="false"
-                        maxlength="80"
-                        aria-label="Enter portfolio command"
-                    >
-
-                    <button type="button"
-                            class="run-button"
-                            id="runButton">
-                        RUN ↵
-                    </button>
-
-                </div>
-
-                <div id="output"
-                     class="output"
-                     aria-live="polite"></div>
-
-            </div>
-
-        </section>
 
         <!-- FEATURED PROJECT -->
 
@@ -1365,38 +1105,12 @@
         const contactDetails =
             document.getElementById("contactDetails");
 
-        contactButton.addEventListener(
-            "click",
-            function () {
-
-                contactDetails.hidden =
-                    !contactDetails.hidden;
-
-                if (contactDetails.hidden) {
-
-                    contactButton.textContent =
-                        "CONTACT ME";
-
-                    contactButton.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-
-                } else {
-
-                    contactButton.textContent =
-                        "HIDE CONTACT";
-
-                    contactButton.setAttribute(
-                        "aria-expanded",
-                        "true"
-                    );
-
-                }
-
-            }
-        );
-
+        contactButton.addEventListener("click", () => {
+            contactDetails.hidden = false;
+            contactButton.setAttribute("aria-expanded", "true");
+            contactDetails.focus({ preventScroll: true });
+            contactDetails.scrollIntoView({ block: "center" });
+        });
 
         // COPY EMAIL ADDRESS
 
@@ -1600,476 +1314,11 @@
         });
 
 
-        // INTERACTIVE TERMINAL
-
-        const commandInput =
-            document.getElementById("command");
-
-        const runButton =
-            document.getElementById("runButton");
-
-        const output =
-            document.getElementById("output");
-
-
-        // AVAILABLE COMMANDS
-
-        const availableCommands = {
-
-            about: "About my professional profile",
-
-            skills: "View technical skills",
-
-            project: "View my AWS EKS project",
-
-            experience: "View work experience",
-
-            contact: "View contact details",
-
-            resume: "Download my resume",
-
-            github: "Open my GitHub profile",
-
-            clear: "Clear the terminal"
-
-        };
-
-
-        // DISPLAY TEXT INSIDE TERMINAL
-
-        function addLine(text, className) {
-
-            const line =
-                document.createElement("div");
-
-            line.className =
-                "line " + (className || "");
-
-            line.textContent = text;
-
-            output.appendChild(line);
-
-        }
-
-
-        // DISPLAY CLICKABLE LINKS
-
-        function addLink(text, url, download) {
-
-            const line =
-                document.createElement("div");
-
-            line.className = "line";
-
-            const link =
-                document.createElement("a");
-
-            link.href = url;
-
-            link.textContent = text;
-
-            if (download) {
-
-                link.setAttribute("download", "");
-
-            } else if (url.startsWith("https://")) {
-
-                link.target = "_blank";
-
-                link.rel = "noopener noreferrer";
-
-            }
-
-            line.appendChild(link);
-
-            output.appendChild(line);
-
-        }
-
-
-        // HELP COMMAND
-
-        function displayHelp() {
-
-            addLine(
-                "AVAILABLE COMMANDS",
-                "green-text"
-            );
-
-            Object.entries(availableCommands)
-                .forEach(function (entry) {
-
-                    const command = entry[0];
-
-                    const description = entry[1];
-
-                    const row =
-                        document.createElement("div");
-
-                    row.className = "line";
-
-                    const button =
-                        document.createElement("button");
-
-                    button.type = "button";
-
-                    button.className =
-                        "command-option";
-
-                    button.textContent = command;
-
-                    button.addEventListener(
-                        "click",
-                        function () {
-
-                            runCommand(command);
-
-                            commandInput.focus({
-                                preventScroll: true
-                            });
-
-                        }
-                    );
-
-                    row.appendChild(button);
-
-                    row.appendChild(
-                        document.createTextNode(
-                            " - " + description
-                        )
-                    );
-
-                    output.appendChild(row);
-
-                });
-
-        }
-
-
-        // EXECUTE TERMINAL COMMANDS
-
-        function runCommand(rawCommand) {
-
-            const command =
-                rawCommand.trim().toLowerCase();
-
-            if (command === "") {
-                return;
-            }
-
-            output.replaceChildren();
-
-            if (command === "clear") {
-                return;
-            }
-
-            addLine(
-                "lakshmi@portfolio:~$ " + command,
-                "prompt"
-            );
-
-            switch (command) {
-
-                case "help":
-
-                    displayHelp();
-
-                    break;
-
-                case "about":
-
-                    addLine(
-                        "ABOUT ME",
-                        "green-text"
-                    );
-
-                    addLine("Name: Lakshmi Yadav");
-
-                    addLine(
-                        "Role: Cloud and DevOps Engineer"
-                    );
-
-                    addLine("Experience: 3.7 Years");
-
-                    addLine(
-                        "Location: Pune, Maharashtra, India"
-                    );
-
-                    addLine(
-                        "Specializing in AWS infrastructure, Kubernetes, CI/CD automation and GitOps."
-                    );
-
-                    break;
-
-                case "skills":
-
-                    addLine(
-                        "TECHNICAL SKILLS",
-                        "green-text"
-                    );
-
-                    addLine(
-                        "Cloud: Amazon Web Services"
-                    );
-
-                    addLine(
-                        "Infrastructure as Code: Terraform"
-                    );
-
-                    addLine(
-                        "Containers: Docker, Kubernetes, EKS"
-                    );
-
-                    addLine(
-                        "CI/CD: GitHub Actions"
-                    );
-
-                    addLine(
-                        "GitOps: Argo CD, Helm"
-                    );
-
-                    addLine(
-                        "Version Control: Git, GitHub"
-                    );
-
-                    addLine(
-                        "Monitoring: Prometheus, Grafana, CloudWatch"
-                    );
-
-                    addLine(
-                        "OS and Scripting: Linux, Bash"
-                    );
-
-                    addLink(
-                        "View all technology logos",
-                        "#skills"
-                    );
-
-                    break;
-
-                case "project":
-                case "projects":
-
-                    addLine(
-                        "FEATURED PROJECT",
-                        "green-text"
-                    );
-
-                    addLine(
-                        "Production-Grade AWS EKS Platform",
-                        "yellow-text"
-                    );
-
-                    addLine(
-                        "Highly available AWS infrastructure using Terraform and Kubernetes."
-                    );
-
-                    addLine(
-                        "Secure CI/CD pipelines using GitHub Actions and AWS OIDC."
-                    );
-
-                    addLine(
-                        "Containerization using Docker."
-                    );
-
-                    addLine(
-                        "GitOps-based deployments using Argo CD and Helm."
-                    );
-
-                    addLine(
-                        "Monitoring using Prometheus and Grafana."
-                    );
-
-                    addLink(
-                        "View Project Tile",
-                        "#projects"
-                    );
-
-                    addLink(
-                        "Open GitHub Repository",
-                        "https://github.com/Lakshmi1031/production-grade-aws-eks-platform-"
-                    );
-
-                    break;
-
-                case "experience":
-
-                    addLine(
-                        "WORK EXPERIENCE",
-                        "green-text"
-                    );
-
-                    addLine(
-                        "3.7 Years - Cloud and DevOps Engineering",
-                        "yellow-text"
-                    );
-
-                    addLine(
-                        "Experience deploying scalable and highly available applications and infrastructure."
-                    );
-
-                    addLine(
-                        "AWS, Terraform, Docker, Kubernetes, GitHub Actions, Argo CD and Helm."
-                    );
-
-                    addLine(
-                        "Monitoring and observability using Prometheus and Grafana."
-                    );
-
-                    addLink(
-                        "View Work Experience",
-                        "#experience"
-                    );
-
-                    break;
-
-                case "contact":
-
-                    addLine(
-                        "CONTACT DETAILS",
-                        "green-text"
-                    );
-
-                    addLine("Lakshmi Yadav");
-
-                    addLink(
-                        "Phone: +91 8586820734",
-                        "tel:+918586820734"
-                    );
-
-                    addLink(
-                        "Email: lakshmiyadav1010@gmail.com",
-                        "mailto:lakshmiyadav1010@gmail.com"
-                    );
-
-                    addLink(
-                        "Open Gmail",
-                        "https://mail.google.com/mail/?view=cm&fs=1&to=lakshmiyadav1010%40gmail.com"
-                    );
-
-                    addLink(
-                        "GitHub Profile",
-                        "https://github.com/Lakshmi1031"
-                    );
-
-                    addLine(
-                        "Location: Pune, Maharashtra, India"
-                    );
-
-                    break;
-
-                case "resume":
-
-                    addLine(
-                        "DOWNLOAD RESUME",
-                        "green-text"
-                    );
-
-                    addLink(
-                        "Download Lakshmi Yadav Resume",
-                        "./Lakshmi_Yadav_DevOps_Resume.pdf",
-                        true
-                    );
-
-                    break;
-
-                case "github":
-
-                    addLine(
-                        "GITHUB PROFILE",
-                        "green-text"
-                    );
-
-                    addLink(
-                        "Open Lakshmi Yadav GitHub Profile",
-                        "https://github.com/Lakshmi1031"
-                    );
-
-                    break;
-
-                default:
-
-                    addLine(
-                        "Command not found: " + command,
-                        "red-text"
-                    );
-
-                    addLine(
-                        "Type help to see all available commands.",
-                        "yellow-text"
-                    );
-
-                    break;
-
-            }
-
-            output.scrollTop = 0;
-
-        }
-
-
-        // RUN COMMAND FROM INPUT
-
-        function executeCommand() {
-
-            const command = commandInput.value;
-
-            if (!command.trim()) {
-                return;
-            }
-
-            runCommand(command);
-
-            commandInput.value = "";
-
-            commandInput.focus({
-                preventScroll: true
-            });
-
-        }
-
-
-        // ENTER KEY EVENT
-
-        commandInput.addEventListener(
-            "keydown",
-            function (event) {
-
-                if (
-                    event.key === "Enter" &&
-                    !event.isComposing
-                ) {
-
-                    event.preventDefault();
-
-                    executeCommand();
-
-                }
-
-            }
-        );
-
-
-        // RUN BUTTON EVENT
-
-        runButton.addEventListener(
-            "click",
-            function (event) {
-
-                event.preventDefault();
-
-                executeCommand();
-
-            }
-        );
-
-
         // AUTOMATIC COPYRIGHT YEAR
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
 
-        // Terminal remains empty on page load.
 
     </script>
 
