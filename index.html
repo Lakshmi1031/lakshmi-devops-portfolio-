@@ -124,20 +124,19 @@
             padding: 15px 0 50px;
         }
 
+        /* UPDATED PROFILE PHOTO */
+
         .avatar {
             width: 185px;
             height: 185px;
             margin: 0 auto 25px;
-            padding: 5px;
-            background: linear-gradient(
-                135deg,
-                var(--green),
-                var(--cyan),
-                var(--purple)
-            );
+            padding: 0;
+            border: none;
+            outline: none;
             border-radius: 50%;
             overflow: hidden;
-            box-shadow: 0 0 40px rgba(66, 232, 154, 0.18);
+            background: transparent;
+            box-shadow: none;
         }
 
         .avatar img {
@@ -146,8 +145,12 @@
             display: block;
             object-fit: cover;
             object-position: center top;
-            border-radius: 50%;
-            background: var(--panel);
+            border: none;
+            outline: none;
+            background: transparent;
+            box-shadow: none;
+            transform: scale(1.06);
+            transform-origin: center center;
         }
 
         .photo-fallback {
@@ -243,6 +246,48 @@
             color: #071b15;
         }
 
+        /* NAVIGATION BUTTONS */
+
+        .portfolio-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .portfolio-nav .action-btn {
+            padding: 13px 18px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .portfolio-nav :focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
+        }
+
+        [id] {
+            scroll-margin-top: 20px;
+        }
+
+        @media (max-width: 640px) {
+
+            .portfolio-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .portfolio-nav .action-btn {
+                padding: 13px 5px;
+            }
+
+            .portfolio-nav .resume-btn {
+                grid-column: 1 / -1;
+            }
+
+        }
+
         /* CONTACT DETAILS */
 
         .contact-details {
@@ -292,32 +337,6 @@
             color: var(--green);
             font-size: 14px;
             margin-top: 10px;
-        }
-
-        .portfolio-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 36px;
-        }
-        .portfolio-nav .action-btn {
-            padding: 13px 18px;
-            text-align: center;
-            text-decoration: none;
-        }
-        .portfolio-nav :focus-visible {
-            outline: 2px solid var(--green);
-            outline-offset: 3px;
-        }
-        [id] { scroll-margin-top: 20px; }
-        @media (max-width: 640px) {
-            .portfolio-nav {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .portfolio-nav .action-btn { padding: 13px 5px; }
-            .portfolio-nav .resume-btn { grid-column: 1 / -1; }
         }
 
         /* COMMON SECTION STYLING */
@@ -594,7 +613,7 @@
 
         .info-card h3 {
             color: var(--green);
-            font-size: 17px;
+            font-size: 16px;
             margin-bottom: 15px;
         }
 
@@ -679,7 +698,7 @@
 
     <main class="page">
 
-        <!-- WEBSITE HEADER: BRAND REMOVED -->
+        <!-- WEBSITE HEADER -->
 
         <div class="topbar">
 
@@ -693,17 +712,47 @@
 
         </div>
 
+        <!-- NAVIGATION BUTTONS -->
+
         <nav class="portfolio-nav" aria-label="Portfolio">
-            <a class="action-btn" href="#about">About</a>
-            <a class="action-btn" href="#skills">Skills</a>
-            <a class="action-btn" href="#projects">Project</a>
-            <a class="action-btn" href="#experience">Experience</a>
-            <button type="button" class="action-btn" id="contactButton"
-                    aria-expanded="false" aria-controls="contactDetails">Contact</button>
-            <a class="action-btn" href="https://github.com/Lakshmi1031"
-               target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="action-btn resume-btn" href="./Lakshmi_Yadav_DevOps_Resume.pdf"
-               download>Download Resume</a>
+
+            <a class="action-btn" href="#about">
+                About
+            </a>
+
+            <a class="action-btn" href="#skills">
+                Skills
+            </a>
+
+            <a class="action-btn" href="#projects">
+                Project
+            </a>
+
+            <a class="action-btn" href="#experience">
+                Experience
+            </a>
+
+            <button type="button"
+                    class="action-btn"
+                    id="contactButton"
+                    aria-expanded="false"
+                    aria-controls="contactDetails">
+                Contact
+            </button>
+
+            <a class="action-btn"
+               href="https://github.com/Lakshmi1031"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a class="action-btn resume-btn"
+               href="./Lakshmi_Yadav_DevOps_Resume.pdf"
+               download>
+                Download Resume
+            </a>
+
         </nav>
 
         <!-- PROFILE SECTION -->
@@ -756,7 +805,10 @@
 
             </div>
 
-            <div id="contactDetails" tabindex="-1"
+            <!-- CONTACT DETAILS -->
+
+            <div id="contactDetails"
+                 tabindex="-1"
                  class="contact-details"
                  hidden>
 
@@ -914,8 +966,7 @@
                 Technical Skills
             </h2>
 
-            <div class="skills-grid"
-                 id="skillsGrid">
+            <div class="skills-grid" id="skillsGrid">
             </div>
 
             <div class="aws-services">
@@ -1096,7 +1147,6 @@
             handlePhotoError();
         }
 
-
         // CONTACT BUTTON
 
         const contactButton =
@@ -1106,10 +1156,22 @@
             document.getElementById("contactDetails");
 
         contactButton.addEventListener("click", () => {
+
             contactDetails.hidden = false;
-            contactButton.setAttribute("aria-expanded", "true");
-            contactDetails.focus({ preventScroll: true });
-            contactDetails.scrollIntoView({ block: "center" });
+
+            contactButton.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            contactDetails.focus({
+                preventScroll: true
+            });
+
+            contactDetails.scrollIntoView({
+                block: "center"
+            });
+
         });
 
         // COPY EMAIL ADDRESS
@@ -1162,7 +1224,6 @@
 
             }
         );
-
 
         // TECHNOLOGY LOGOS
 
@@ -1313,12 +1374,10 @@
 
         });
 
-
         // AUTOMATIC COPYRIGHT YEAR
 
         document.getElementById("year").textContent =
             new Date().getFullYear();
-
 
     </script>
 
